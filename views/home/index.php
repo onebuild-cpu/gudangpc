@@ -75,6 +75,44 @@
                 </div>
             </div>
 
+            <!-- Popular Brands -->
+            <div class="mb-5">
+                <h2 class="section-title fw-bold mb-4 d-flex justify-content-between align-items-center">
+                    Merek Populer
+                    <a href="<?= $base ?>/brands" class="small text-muted text-decoration-none">Lihat Semua Merek -></a>
+                </h2>
+                <div class="row g-2 row-cols-2">
+                    <?php foreach ($brands as $brand): ?>
+                    <?php
+                    $brandLogoPath = '';
+                    if (isset($brand['logo'])) {
+                        $brandLogoPath = (string) $brand['logo'];
+                    }
+                    $productCount = 0;
+                    if (isset($brand['product_count'])) {
+                        $productCount = (int) $brand['product_count'];
+                    }
+                    ?>
+                    <div class="col-md-3">
+                        <a href="<?= $base ?>/brand/<?= htmlspecialchars((string) $brand['slug']) ?>" class="brand-card h-100 text-decoration-none text-dark">
+                            <div class="brand-card-img">
+                                <?php if ($brandLogoPath !== ''): ?>
+                                    <img src="<?= $base . htmlspecialchars($brandLogoPath) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?>" style="object-fit: contain; height: 80;">
+                                <?php else: ?>
+                                    <div class="brand-card-default d-flex align-items-center justify-content-center">
+                                        <span class="text-muted fw-bold">Brand</span>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                            <div class="brand-card-name small pt-2">
+                                <?= htmlspecialchars((string) $brand['name']) ?>
+                            </div>
+                        </a>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
             <?php foreach ($categorySections as $section): ?>
             <?php
             $sectionCategory = $section['category'];
