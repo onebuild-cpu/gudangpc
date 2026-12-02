@@ -37,8 +37,8 @@ if (!isset($metaDescription)) {
             </p>
 
             <!-- Daftar 4 Langkah Mudah Membeli dengan badge circular -->
-            <ol class="list-group list-group-numbered mb-4">
-                <li class="list-group-item d-flex align-items-start py-3">
+            <ul class="list-unstyled mb-3">
+                <li class="d-flex align-items-start mb-3">
                     <span class="badge rounded-pill bg-primary me-3 badge-step">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <circle cx="11" cy="11" r="8"/>
@@ -50,7 +50,7 @@ if (!isset($metaDescription)) {
                         <p class="small text-muted mb-0">Temukan produk berdasarkan kategori, merek, dan kode model.</p>
                     </div>
                 </li>
-                <li class="list-group-item d-flex align-items-start py-3">
+                <li class="d-flex align-items-start mb-3">
                     <span class="badge rounded-pill bg-primary me-3 badge-step">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <rect x="3" y="3" width="18" height="18"/>
@@ -62,7 +62,7 @@ if (!isset($metaDescription)) {
                         <p class="small text-muted mb-0">Cek selisih harga antar toko di Tokopedia, Shopee, TikTok Shop, dan Lazada.</p>
                     </div>
                 </li>
-                <li class="list-group-item d-flex align-items-start py-3">
+                <li class="d-flex align-items-start mb-3">
                     <span class="badge rounded-pill bg-primary me-3 badge-step">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.1"/>
@@ -74,7 +74,7 @@ if (!isset($metaDescription)) {
                         <p class="small text-muted mb-0">Pilih penawaran dari Official Store atau mitra toko komputer terverifikasi.</p>
                     </div>
                 </li>
-                <li class="list-group-item d-flex align-items-start py-3">
+                <li class="d-flex align-items-start mb-3">
                     <span class="badge rounded-pill bg-primary me-3 badge-step">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M3 3l M21 3L3 21L21 21Z"/>
@@ -86,7 +86,7 @@ if (!isset($metaDescription)) {
                         <p class="small text-muted mb-0">Klik menuju toko. Anda akan diarahkan ke halaman produk resmi di marketplace tujuan.</p>
                     </div>
                 </li>
-            </ol>
+            </ul>
 
             <!-- Blok Transparansi Afiliasi di bagian bawah kolom kiri -->
             <div class="border-top pt-4 mt-4">
@@ -112,7 +112,7 @@ if (!isset($metaDescription)) {
 </div>
 
 <!-- Section FAQ Section -->
-<div class="mt-5">
+<div class="container px-3 px-md-4 mt-5 mb-5">
     <h2 class="fw-bold mb-4">Pertanyaan Umum (FAQ)</h2>
     <div class="accordion" id="faqAccordion">
         <div class="accordion-item">
