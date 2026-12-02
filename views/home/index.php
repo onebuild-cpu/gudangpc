@@ -3,14 +3,8 @@
 
 <style>
 .brand-grid .brand-grid-item {
-    flex: 0 0 100%;
-    width: 100%;
-}
-@media (min-width: 576px) {
-    .brand-grid .brand-grid-item { flex: 0 0 50%; width: 50%; }
-}
-@media (min-width: 768px) {
-    .brand-grid .brand-grid-item { flex: 0 0 25%; width: 25%; }
+    flex: 0 0 33.333333%;
+    width: 33.333333%;
 }
 @media (min-width: 992px) {
     .brand-grid .brand-grid-item { flex: 0 0 12.5%; width: 12.5%; }
@@ -32,14 +26,14 @@
     margin-bottom: 0.5rem;
 }
 .brand-logo-wrapper img {
-    max-height: 45px;
-    max-width: 110px;
+    max-height: 36px;
+    max-width: 75px;
     width: auto;
     height: auto;
     object-fit: contain;
 }
 .brand-name {
-    font-size: 0.85em;
+    font-size: 0.85rem;
     color: #333;
     text-align: center;
 }
