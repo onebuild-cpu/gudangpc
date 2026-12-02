@@ -78,31 +78,36 @@
             <!-- Popular Brands -->
             <div class="mb-5">
                 <h2 class="section-title fw-bold mb-4">Merek Populer</h2>
-                <div class="row g-2 row-cols-2">
+                <div class="row g-2 row-cols-2 row-cols-md-4 row-cols-lg-8">
                     <?php foreach ($brands as $brand): ?>
                     <?php
                     $brandLogoPath = '';
                     if (isset($brand['logo'])) {
                         $brandLogoPath = (string) $brand['logo'];
                     }
+                    $statusBadge = 'bg-secondary';
+                    if (isset($brand['status']) && $brand['status'] === 'published') {
+                        $statusBadge = 'bg-success';
+                    }
                     ?>
-                    <div class="col-md-3">
-                        <a href="<?= $base ?>/brand/<?= htmlspecialchars((string) $brand['slug']) ?>" class="text-decoration-none">
-                            <div class="h-100 d-flex flex-column">
-                                <div class="brand-img h-25 w-100">
-                                    <?php if ($brandLogoPath !== ''): ?>
-                                        <img src="<?= $base . htmlspecialchars($brandLogoPath) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?>" style="object-fit: contain; width: 100%; height: 100%;">
-                                    <?php else: ?>
-                                        <div class="bg-light d-flex align-items-center justify-content-center h-100 w-100">
-                                            <span class="text-muted small">Brand</span>
-                                        </div>
-                                    <?php endif; ?>
-                                </div>
-                                <div class="brand-name mt-2 text-center small">
-                                    <?= htmlspecialchars((string) $brand['name']) ?>
-                                </div>
+                    <div class="col">
+                        <div class="card h-100 border-secondary border">
+                            <div class="card-img">
+                                <?php if ($brandLogoPath !== ''): ?>
+                                    <img src="<?= $base . htmlspecialchars($brandLogoPath) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?>" class="card-img-top" style="object-fit: contain; height: 50px;">
+                                <?php else: ?>
+                                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center small">
+                                        <span class="text-muted">Brand</span>
+                                    </div>
+                                <?php endif; ?>
                             </div>
-                        </a>
+                            <div class="card-body">
+                                <h5 class="card-title text-center small"><?= htmlspecialchars((string) $brand['name']) ?></h5>
+                            </div>
+                            <div class="card-footer text-center small">
+                                <span class="badge <?= htmlspecialchars($statusBadge) ?>"><?= htmlspecialchars(ucfirst((string) $brand['status'])) ?></span>
+                            </div>
+                        </div>
                     </div>
                     <?php endforeach; ?>
                 </div>
@@ -137,28 +142,6 @@
             </div>
             <?php endforeach; ?>
 
-            <?php if (!empty($brands)): ?>
-            <div class="mb-5">
-                <h2 class="section-title fw-bold mb-4">Merek</h2>
-                <div class="d-flex flex-wrap gap-3 align-items-center">
-                    <?php foreach ($brands as $brand): ?>
-                    <?php
-                    $brandLogoPath = '';
-                    if (isset($brand['logo'])) {
-                        $brandLogoPath = (string) $brand['logo'];
-                    }
-                    ?>
-                    <a href="<?= $base ?>/brand/<?= htmlspecialchars((string) $brand['slug']) ?>" class="text-decoration-none">
-                        <?php if ($brandLogoPath !== ''): ?>
-                            <img src="<?= $base . htmlspecialchars($brandLogoPath) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?> logo" height="40">
-                        <?php else: ?>
-                            <span class="badge bg-light text-dark border"><?= htmlspecialchars((string) $brand['name']) ?></span>
-                        <?php endif; ?>
-                    </a>
-                    <?php endforeach; ?>
-                </div>
-            </div>
-            <?php endif; ?>
         </div>
     </section>
 </div>

@@ -60,7 +60,7 @@ class HomeController extends Controller
             ];
         }
 
-        $brands = $this->brandModel->findPublishedBrands(12);
+        $brands = $this->brandModel->findPublishedBrands(9999);
 
         $locationSections = [];
         foreach ($this->vendorModel->findHomepageLocations(4) as $locationRow) {
