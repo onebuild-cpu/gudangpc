@@ -45,6 +45,11 @@ $descriptionValue = '';
 if (isset($old['description'])) {
     $descriptionValue = $old['description'];
 }
+
+$priorityRankValue = '';
+if (isset($old['priority_rank'])) {
+    $priorityRankValue = (string) $old['priority_rank'];
+}
 ?>
 <?php require_once __DIR__ . '/../../layouts/header.php'; ?>
 <?php require_once __DIR__ . '/../../layouts/navbar.php'; ?>
@@ -129,6 +134,12 @@ if (isset($old['description'])) {
                             <label for="rating" class="form-label">Rating</label>
                             <input type="number" class="form-control" id="rating" name="rating" value="<?= htmlspecialchars((string) $ratingValue) ?>" step="0.01" min="0" max="5" placeholder="Rating (0-5)">
                             <div class="form-text">Optional. Between 0 and 5.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="priority_rank" class="form-label">Priority Rank</label>
+                            <input type="number" class="form-control" id="priority_rank" name="priority_rank" value="<?= htmlspecialchars($priorityRankValue) ?>" min="0">
+                            <div class="form-text">0 = prioritas tertinggi, diikuti 1, 2, dst. Semakin kecil angka, semakin tinggi prioritas.</div>
                         </div>
 
                         <div class="mb-3">

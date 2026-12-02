@@ -305,7 +305,7 @@ class AdminCategoryController extends Controller
         if (isset($_POST['description'])) {
             $rawDescription = $_POST['description'];
         }
-        $description = Validator::sanitize($rawDescription, 5000, true);
+        $description = Validator::sanitize($rawDescription, 999999999, true);
 
         $rawImageAlt = '';
         if (isset($_POST['image_alt'])) {

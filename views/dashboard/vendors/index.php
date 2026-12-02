@@ -44,6 +44,7 @@ if (!isset($metaDescription)) {
                             <th scope="col">Platform</th>
                             <th scope="col">Location</th>
                             <th scope="col">Rating</th>
+                            <th scope="col">Priority Rank</th>
                             <th scope="col">Status</th>
                             <th scope="col" class="text-end">Actions</th>
                         </tr>
@@ -75,6 +76,10 @@ if (!isset($metaDescription)) {
                             if (isset($vendor['rating'])) {
                                 $ratingValue = (string) $vendor['rating'];
                             }
+                            $priorityRankValue = '';
+                            if (isset($vendor['priority_rank'])) {
+                                $priorityRankValue = (string) $vendor['priority_rank'];
+                            }
                             ?>
                         <tr>
                             <td><?= (int) $vendor['id'] ?></td>
@@ -100,6 +105,7 @@ if (!isset($metaDescription)) {
                                     <span class="text-muted">-</span>
                                 <?php endif; ?>
                             </td>
+                            <td><?= htmlspecialchars($priorityRankValue) ?></td>
                             <td><span class="badge <?= htmlspecialchars($statusBadge) ?>"><?= htmlspecialchars(ucfirst((string) $vendor['status'])) ?></span></td>
                             <td class="text-end">
                                 <a class="btn btn-sm btn-outline-primary" href="<?= $base ?>/dashboard/vendors/<?= (int) $vendor['id'] ?>/edit">

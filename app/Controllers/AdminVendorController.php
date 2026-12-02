@@ -322,6 +322,18 @@ class AdminVendorController extends Controller
             }
         }
 
+        $rawPriorityRank = '';
+        if (isset($_POST['priority_rank'])) {
+            $rawPriorityRank = $_POST['priority_rank'];
+        }
+        $priorityRank = 0;
+        if ($rawPriorityRank !== '') {
+            if (!Validator::integer($rawPriorityRank, 0)) {
+                throw new Exception('Priority rank must be a non-negative integer.');
+            }
+            $priorityRank = (int) $rawPriorityRank;
+        }
+
         return [
             'store_id' => $storeId,
             'location_id' => $locationId,
@@ -329,6 +341,7 @@ class AdminVendorController extends Controller
             'slug' => $slug,
             'description' => $description,
             'rating' => $rating,
+            'priority_rank' => $priorityRank,
         ];
     }
 
@@ -356,6 +369,7 @@ class AdminVendorController extends Controller
             'slug' => '',
             'description' => '',
             'rating' => '',
+            'priority_rank' => '0',
         ];
     }
 
@@ -400,6 +414,7 @@ class AdminVendorController extends Controller
             'slug' => '',
             'description' => '',
             'rating' => '',
+            'priority_rank' => '0',
         ];
 
         if (isset($vendor['store_id'])) {
@@ -419,6 +434,9 @@ class AdminVendorController extends Controller
         }
         if (isset($vendor['rating'])) {
             $old['rating'] = $vendor['rating'];
+        }
+        if (isset($vendor['priority_rank'])) {
+            $old['priority_rank'] = (string) $vendor['priority_rank'];
         }
 
         return $old;

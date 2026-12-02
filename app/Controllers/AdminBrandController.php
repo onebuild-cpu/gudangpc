@@ -300,7 +300,7 @@ class AdminBrandController extends Controller
         if (isset($_POST['description'])) {
             $rawDescription = $_POST['description'];
         }
-        $description = Validator::sanitize($rawDescription, 5000, true);
+        $description = Validator::sanitize($rawDescription, 999999999, true);
 
         $status = 'draft';
         if (isset($_POST['status']) && $_POST['status'] !== '') {

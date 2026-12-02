@@ -3,7 +3,7 @@
 
 <div class="container py-5">
     <h1 class="mb-4 fw-bold moved-poppins-heading">Semua Kategori</h1>
-    <div class="row g-4">
+    <div class="row g-2 row-cols-2">
         <?php if (empty($categories)): ?>
             <div class="col-12"><p class="text-muted">Kategori tidak ditemukan.</p></div>
         <?php else: ?>

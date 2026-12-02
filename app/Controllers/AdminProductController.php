@@ -814,7 +814,7 @@ class AdminProductController extends Controller
         if (isset($_POST['description'])) {
             $rawDescription = $_POST['description'];
         }
-        $description = \App\Core\RichText::clean(Validator::sanitize($rawDescription, 20000, true));
+        $description = \App\Core\RichText::clean(Validator::sanitize($rawDescription, 999999999, true));
 
         $rawImageAlt = '';
         if (isset($_POST['image_alt'])) {

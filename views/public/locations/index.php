@@ -19,7 +19,7 @@ if (isset($GLOBALS['csp_nonce'])) {
         <?php foreach ($locationSections as $locationSection): ?>
             <section class="mb-5" id="<?= htmlspecialchars((string) $locationSection['slug']) ?>">
                 <h2 class="h5 mb-3 fw-bold"><?= htmlspecialchars((string) $locationSection['name']) ?> (<?= (int) $locationSection['seller_count'] ?> Toko)</h2>
-                <div class="row g-4">
+                <div class="row g-2 row-cols-2">
                     <?php foreach ($locationSection['sellers'] as $seller): ?>
                     <?php include __DIR__ . '/../_seller_card.php'; ?>
                     <?php endforeach; ?>

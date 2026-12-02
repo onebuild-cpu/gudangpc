@@ -146,7 +146,7 @@ if ($inWishlistValue) {
 
 <div class="container py-4">
     <?php include __DIR__ . '/../_breadcrumb.php'; ?>
-    <div class="row g-4">
+    <div class="row g-2 row-cols-2">
         <div class="col-lg-8">
             <div class="card product-detail-card">
                 <div class="card-body">

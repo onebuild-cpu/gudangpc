@@ -3,9 +3,12 @@
 
 <div>
     <section class="parallax-hero">
-        <!-- Layer 1: Background -->
+        <!-- Layer 1: Background (bottom layer) -->
         <div class="parallax-layer layer-1" data-speed="0.2">
-            <img src="<?= $base ?>/uploads/images/layer1-background.webp" alt="Layer 1: Background" class="parallax-img">
+            <picture>
+                <source media="(min-width: 981px)" srcset="<?= $base ?>/uploads/images/hero-layer-bottom-landscape.webp">
+                <img src="<?= $base ?>/uploads/images/hero-layer-bottom-portrait.webp" alt="" class="parallax-img" fetchpriority="high">
+            </picture>
             <div class="parallax-fallback">LAYER 1 (Large Items)</div>
         </div>
 
@@ -24,17 +27,18 @@
         <!-- Brand Text -->
         <div class="brand-container">
             <span class="brand-display">Gudang<span class="red">PC</span></span>
-            <h1><strong>Banyak Toko, Satu Gudang!</strong><h1>
+            <h1><strong>Banyak Toko, Satu Gudang!</strong></h1>
             <h2 class="hero-tagline">Cari Harga Lebih Murah, Nggak Pakai Ribet.</h2>
         </div>
     </section>
 
-    <section class="py-5">
+    <section class="py-3">
+    <!--<section>-->
         <div class="container">
             <?php if (!empty($newestProducts)): ?>
             <div class="mb-5">
                 <h2 class="section-title fw-bold mb-4">Produk Terbaru</h2>
-                <div class="row g-4">
+                <div class="row g-2 row-cols-2">
                     <?php foreach ($newestProducts as $product): ?>
                     <?php include __DIR__ . '/../public/_product_card.php'; ?>
                     <?php endforeach; ?>
@@ -45,7 +49,7 @@
             <!-- Popular Categories -->
             <div class="mb-5">
                 <h2 class="section-title fw-bold mb-4">Kategori Populer</h2>
-                <div class="row g-4">
+                <div class="row g-2 row-cols-2">
                     <?php foreach ($categories as $category): ?>
                     <?php
                     $categoryImagePath = '';
@@ -81,7 +85,7 @@
                     <h2 class="section-title fw-bold mb-0">Terbaru di <?= htmlspecialchars((string) $sectionCategory['name']) ?></h2>
                     <a href="<?= $base ?>/<?= htmlspecialchars((string) $sectionCategory['slug']) ?>">Lihat semua</a>
                 </div>
-                <div class="row g-4">
+                <div class="row g-2 row-cols-2">
                     <?php foreach ($sectionProducts as $product): ?>
                     <?php include __DIR__ . '/../public/_product_card.php'; ?>
                     <?php endforeach; ?>
@@ -92,7 +96,7 @@
             <?php foreach ($locationSections as $locationSection): ?>
             <div class="mb-5">
                 <h2 class="section-title fw-bold mb-4">Toko di <?= htmlspecialchars((string) $locationSection['location_name']) ?></h2>
-                <div class="row g-4">
+                <div class="row g-2 row-cols-2">
                     <?php foreach ($locationSection['sellers'] as $seller): ?>
                     <?php include __DIR__ . '/../public/_seller_card.php'; ?>
                     <?php endforeach; ?>
@@ -142,7 +146,7 @@
         parallaxImgs.forEach(img => {
             img.onerror = function() {
                 this.style.display = 'none';
-                const placeholder = this.nextElementSibling;
+                const placeholder = (this.closest('picture') || this).nextElementSibling;
                 if (placeholder && placeholder.classList.contains('parallax-fallback')) {
                     placeholder.style.display = 'flex';
                 }

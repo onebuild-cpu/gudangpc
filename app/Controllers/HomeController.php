@@ -89,8 +89,8 @@ class HomeController extends Controller
         }
 
         $this->view('home/index', [
-            'pageTitle' => 'GudangPC - Bandingkan Harga Komponen PC',
-            'metaDescription' => 'Bandingkan harga komponen PC di berbagai marketplace Indonesia.',
+            'pageTitle' => 'Bandingkan Harga PC, Laptop, HP & Gadget',
+            'metaDescription' => 'Bandingkan Harga PC, Laptop, hp dan gadget di berbagai marketplace Indonesia.',
             'seo' => null,
             'canonicalUrl' => Seo::absoluteUrl('/'),
             'ogImage' => '',

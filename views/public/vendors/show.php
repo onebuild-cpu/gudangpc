@@ -73,7 +73,7 @@ if (trim($sellerDescriptionValue) !== '') {
         <?php if (empty($products)): ?>
             <p class="text-muted">Belum ada produk dari penjual ini.</p>
         <?php else: ?>
-            <div class="row g-4">
+            <div class="row g-2 row-cols-2">
                 <?php foreach ($products as $product): ?>
                 <?php include __DIR__ . '/../_product_card.php'; ?>
                 <?php endforeach; ?>
