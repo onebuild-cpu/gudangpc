@@ -77,10 +77,7 @@
 
             <!-- Popular Brands -->
             <div class="mb-5">
-                <h2 class="section-title fw-bold mb-4 d-flex justify-content-between align-items-center">
-                    Merek Populer
-                    <a href="<?= $base ?>/brands" class="small text-muted text-decoration-none">Lihat Semua Merek -></a>
-                </h2>
+                <h2 class="section-title fw-bold mb-4">Merek Populer</h2>
                 <div class="row g-2 row-cols-2">
                     <?php foreach ($brands as $brand): ?>
                     <?php
@@ -88,24 +85,22 @@
                     if (isset($brand['logo'])) {
                         $brandLogoPath = (string) $brand['logo'];
                     }
-                    $productCount = 0;
-                    if (isset($brand['product_count'])) {
-                        $productCount = (int) $brand['product_count'];
-                    }
                     ?>
                     <div class="col-md-3">
-                        <a href="<?= $base ?>/brand/<?= htmlspecialchars((string) $brand['slug']) ?>" class="brand-card h-100 text-decoration-none text-dark">
-                            <div class="brand-card-img">
-                                <?php if ($brandLogoPath !== ''): ?>
-                                    <img src="<?= $base . htmlspecialchars($brandLogoPath) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?>" style="object-fit: contain; height: 80;">
-                                <?php else: ?>
-                                    <div class="brand-card-default d-flex align-items-center justify-content-center">
-                                        <span class="text-muted fw-bold">Brand</span>
-                                    </div>
-                                <?php endif; ?>
-                            </div>
-                            <div class="brand-card-name small pt-2">
-                                <?= htmlspecialchars((string) $brand['name']) ?>
+                        <a href="<?= $base ?>/brand/<?= htmlspecialchars((string) $brand['slug']) ?>" class="text-decoration-none">
+                            <div class="h-100 d-flex flex-column">
+                                <div class="brand-img h-25 w-100">
+                                    <?php if ($brandLogoPath !== ''): ?>
+                                        <img src="<?= $base . htmlspecialchars($brandLogoPath) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?>" style="object-fit: contain; width: 100%; height: 100%;">
+                                    <?php else: ?>
+                                        <div class="bg-light d-flex align-items-center justify-content-center h-100 w-100">
+                                            <span class="text-muted small">Brand</span>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="brand-name mt-2 text-center small">
+                                    <?= htmlspecialchars((string) $brand['name']) ?>
+                                </div>
                             </div>
                         </a>
                     </div>
