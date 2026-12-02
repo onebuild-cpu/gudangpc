@@ -122,7 +122,7 @@
             <!-- Popular Brands -->
             <div class="mb-5">
                 <h2 class="section-title fw-bold mb-4">Merek Populer</h2>
-                <div class="row g-2 brand-grid">
+                <div class="row g-2 gy-4 brand-grid">
                     <?php foreach ($brands as $brand): ?>
                     <?php
                     $brandLogoPath = '';
