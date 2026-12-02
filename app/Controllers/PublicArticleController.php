@@ -3,16 +3,27 @@ namespace App\Controllers;
 
 use PDO;
 use App\Core\Controller;
+use App\Core\Seo;
+use App\Core\Validator;
 use App\Models\ArticleModel;
+use App\Models\SeoMetaModel;
 
+/**
+ * Serves public article pages.
+ */
 class PublicArticleController extends Controller
 {
     private ArticleModel $articleModel;
+    private SeoMetaModel $seoMetaModel;
 
+    /**
+     * Inject the database connection and build the article and SEO models.
+     */
     public function __construct(PDO $pdo)
     {
         parent::__construct($pdo);
         $this->articleModel = new ArticleModel($pdo);
+        $this->seoMetaModel = new SeoMetaModel($pdo);
     }
 
     /**
@@ -33,8 +44,8 @@ class PublicArticleController extends Controller
         }
 
         $this->view('public/articles/index', [
-            'pageTitle' => 'Artikel',
-            'metaDescription' => 'Artikel dan beritah Gudang PC',
+            'pageTitle' => 'Articles',
+            'metaDescription' => 'Articles and news from Gudang PC',
             'currentPage' => 'articles',
             'articles' => array_values($publishedArticles),
         ]);
@@ -47,89 +58,152 @@ class PublicArticleController extends Controller
     {
         $this->requireLogin();
 
-        // Use findById with slug - query by slug directly
         $article = $this->articleModel->findBySlug($slug);
 
         if (!$article || $article['status'] !== 'published') {
-            // Redirect to 404 or home
-            $this->redirect('/artikel');
+            $this->showNotFound();
             return;
         }
 
-        // Prepare breadcrumbs
+        $seo = $this->seoMetaModel->findByMeta('article', (int) $article['id']);
+
+        $articleTitle = '';
+        if (isset($article['title'])) {
+            $articleTitle = (string) $article['title'];
+        }
+
+        // Determine page title: custom SEO > article title > default
+        $pageTitle = '';
+        if (isset($seo['seo_title']) && $seo['seo_title'] !== '') {
+            $pageTitle = (string) $seo['seo_title'];
+        } elseif ($articleTitle !== '') {
+            $pageTitle = $articleTitle . ' - Gudang PC';
+        } else {
+            $pageTitle = 'Articles - Gudang PC';
+        }
+
+        // Determine meta description: custom SEO > article fields > excerpt fallback > default
+        $metaDescription = '';
+        if (isset($seo['seo_description']) && $seo['seo_description'] !== '') {
+            $metaDescription = (string) $seo['seo_description'];
+        } elseif (!empty($article['meta_description'])) {
+            $metaDescription = (string) $article['meta_description'];
+        } elseif (!empty($article['excerpt'])) {
+            $metaDescription = \App\Core\Seo::plainText((string) $article['excerpt'], 160);
+        } else {
+            $metaDescription = 'Articles and news from Gudang PC';
+        }
+
+        // Determine og_description: custom SEO > meta_description > excerpt fallback
+        $ogDescription = '';
+        if (isset($seo['og_description']) && $seo['og_description'] !== '') {
+            $ogDescription = (string) $seo['og_description'];
+        } elseif (!empty($metaDescription)) {
+            $ogDescription = $metaDescription;
+        } elseif (!empty($article['excerpt'])) {
+            $ogDescription = htmlspecialchars(substr($article['excerpt'], 0, 160));
+        }
+
+        // Determine twitter_description: custom SEO > meta_description > excerpt fallback
+        $twitterDescription = '';
+        if (isset($seo['twitter_description']) && $seo['twitter_description'] !== '') {
+            $twitterDescription = (string) $seo['twitter_description'];
+        } elseif (!empty($metaDescription)) {
+            $twitterDescription = $metaDescription;
+        } elseif (!empty($article['excerpt'])) {
+            $twitterDescription = htmlspecialchars(substr($article['excerpt'], 0, 160));
+        }
+
+        // Determine canonical URL: custom SEO > article slug URL
+        $canonicalUrl = Seo::absoluteUrl('/artikel/' . $article['slug']);
+        if (isset($seo['canonical_url']) && $seo['canonical_url'] !== '') {
+            if (strpos((string) $seo['canonical_url'], 'http') === 0) {
+                $canonicalUrl = (string) $seo['canonical_url'];
+            }
+        }
+
+        // Determine robots tag: custom SEO > default
+        $robotsTag = 'index';
+        if (isset($seo['robots_tag']) && $seo['robots_tag'] !== '') {
+            $robotsTag = (string) $seo['robots_tag'];
+        }
+
+        // Determine og_image
+        $ogImage = '';
+        if (isset($article['thumbnail']) && $article['thumbnail'] !== '') {
+            $ogImage = Seo::absoluteUrl($GLOBALS['base'] . '/' . $article['thumbnail']);
+        }
+
+        // Breadcrumbs
         $breadcrumbs = [
-            ['label' => 'Beranda', 'url' => '/'],
-            ['label' => 'Artikel', 'url' => '/artikel'],
-            ['label' => htmlspecialchars($article['title']), 'url' => ''],
+            ['label' => 'Home', 'url' => $GLOBALS['base'] . '/'],
+            ['label' => 'Articles', 'url' => $GLOBALS['base'] . '/artikel'],
+            ['label' => $articleTitle, 'url' => ''],
         ];
 
-        // Prepare JSON-LD Schema Markup Article
-        // Use custom schema_markup if available, otherwise fallback to standard
-        $schemaMarkup = $article['schema_markup'];
-        if (empty($schemaMarkup)) {
-            // Fallback: standard JSON-LD Article schema
-            $image = '';
-            if ($article['thumbnail']) {
-                $image = $base . $article['thumbnail'];
+        $crumbs = [
+            ['label' => 'Home', 'path' => '/'],
+            ['label' => 'Articles', 'path' => '/artikel'],
+            ['label' => $articleTitle, 'path' => '/artikel/' . $article['slug']],
+        ];
+
+        // JSON-LD Schema
+        $jsonLd = [];
+        $breadcrumbJsonLd = Seo::breadcrumbJsonLd($crumbs);
+        if ($breadcrumbJsonLd !== '') {
+            $jsonLd[] = $breadcrumbJsonLd;
+        }
+
+        $articleSchema = [];
+        if (isset($seo['schema_markup']) && $seo['schema_markup'] !== '') {
+            $articleSchema = json_decode($seo['schema_markup'], true);
+            if ($articleSchema === null) {
+                $articleSchema = [];
             }
-            $schemaMarkup = json_encode([
+        }
+        if (empty($articleSchema)) {
+            $articleSchema = [
                 '@context' => 'https://schema.org',
                 '@type' => 'Article',
-                'headline' => htmlspecialchars($article['title']),
-                'image' => $image,
+                'headline' => $articleTitle,
+                'image' => $ogImage,
                 'author' => ['@type' => 'Organization', 'name' => 'Gudang PC'],
-                'publisher' => ['@type' => 'Organization', 'name' => 'Gudang PC', 'logo' => ['@type' => 'ImageObject', 'url' => $base . 'assets/img/logo.png']],
+                'publisher' => ['@type' => 'Organization', 'name' => 'Gudang PC', 'logo' => ['@type' => 'ImageObject', 'url' => $GLOBALS['base'] . 'assets/img/logo.png']],
                 'datePublished' => $article['created_at'],
                 'dateModified' => $article['updated_at'],
-                'excerpt' => htmlspecialchars($article['excerpt']),
-                'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => '/artikel/' . $article['slug']],
-            ], JSON_UNESCAPED_JSON);
+                'excerpt' => htmlspecialchars((string) $article['excerpt']),
+                'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $canonicalUrl],
+            ];
         }
-
-        // Determine meta description
-        $metaDescription = $article['seo_description'];
-        if (empty($metaDescription)) {
-            $metaDescription = $article['meta_description'];
-        }
-        if (empty($metaDescription)) {
-            $metaDescription = htmlspecialchars(substr($article['excerpt'], 0, 160));
-        }
-
-        // Determine og_description
-        $ogDescription = $article['og_description'];
-        if (empty($ogDescription)) {
-            $ogDescription = $metaDescription;
-        }
-
-        // Determine twitter_description
-        $twitterDescription = $article['twitter_description'];
-        if (empty($twitterDescription)) {
-            $twitterDescription = $metaDescription;
-        }
-
-        // Determine canonical URL
-        $canonicalUrl = $article['canonical_url'];
-        if (empty($canonicalUrl)) {
-            $canonicalUrl = $base . '/artikel/' . $article['slug'];
-        }
-
-        // Determine robots tag
-        $robotsTag = $article['robots_tag'];
-        if (empty($robotsTag)) {
-            $robotsTag = 'index';
-        }
+        $jsonLd[] = json_encode($articleSchema, JSON_UNESCAPED_JSON);
 
         $this->view('public/articles/show', [
-            'pageTitle' => htmlspecialchars($article['title']),
+            'pageTitle' => $pageTitle,
             'metaDescription' => $metaDescription,
             'currentPage' => 'articles',
             'article' => $article,
-            'breadcrumbs' => $breadcrumbs,
-            'schema' => $schemaMarkup,
-            'ogDescription' => $ogDescription,
-            'twitterDescription' => $twitterDescription,
+            'seo' => $seo,
             'canonicalUrl' => $canonicalUrl,
             'robotsTag' => $robotsTag,
+            'ogDescription' => $ogDescription,
+            'twitterDescription' => $twitterDescription,
+            'ogImage' => $ogImage,
+            'breadcrumbs' => $breadcrumbs,
+            'jsonLd' => $jsonLd,
+            'crumbs' => $crumbs,
+            'page' => '/artikel/' . $article['slug'],
+        ]);
+    }
+
+    /**
+     * Render the 404 page.
+     */
+    private function showNotFound(): void
+    {
+        http_response_code(404);
+        $this->view('errors/404', [
+            'pageTitle' => '404 Tidak Ditemukan',
+            'metaDescription' => 'Halaman yang diminta tidak ditemukan.',
         ]);
     }
 }

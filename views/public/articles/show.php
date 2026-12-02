@@ -55,14 +55,25 @@ if (!isset($pageTitle)) {
                 <div class="card-body">
                     <h5 class="card-title">Detail Artikel</h5>
                     <p class="text-muted small">
-                        <?= date_idn($article['created_at']) ?> • <?= $article['status'] === 'published' ? 'Terbit' : 'Draft' ?>
+                        <?= date_idn($article['created_at']) ?>
+                        <?php if ($article['status'] === 'published'): ?>
+                            Terbit
+                        <?php else: ?>
+                            Draft
+                        <?php endif; ?>
                     </p>
                     <hr>
                     <p class="text-muted small">
-                        <strong>SEO Title:</strong> <?= htmlspecialchars($article['seo_title'] ?? '') ?><br>
-                        <strong>Meta Description:</strong> <?= htmlspecialchars($article['meta_description'] ?? '') ?><br>
-                        <strong>Canonical:</strong> <?= htmlspecialchars($article['canonical_url'] ?? '') ?><br>
-                        <strong>Robots:</strong> <?= htmlspecialchars($article['robots_tag'] ?? 'index') ?>
+                        <?php
+                        $seoTitle = $article['seo_title'];
+                        $metaDesc = $article['meta_description'];
+                        $canonical = $article['canonical_url'];
+                        $robots = $article['robots_tag'];
+                        ?>
+                        <strong>SEO Title:</strong> <?= htmlspecialchars($seoTitle) ?><br>
+                        <strong>Meta Description:</strong> <?= htmlspecialchars($metaDesc) ?><br>
+                        <strong>Canonical:</strong> <?= htmlspecialchars($canonical) ?><br>
+                        <strong>Robots:</strong> <?= htmlspecialchars($robots) ?><br>
                     </p>
                 </div>
             </div>
@@ -71,7 +82,13 @@ if (!isset($pageTitle)) {
                 <div class="card-body small">
                     <h5 class="card-title">Ringkasan</h5>
                     <p class="card-text">
-                        <?= htmlspecialchars(substr($article['excerpt'], 0, 200) . (strlen($article['excerpt']) > 200 ? '...' : '')) ?>
+                        <?php
+                        $excerptTruncated = substr($article['excerpt'], 0, 200);
+                        if (strlen($article['excerpt']) > 200) {
+                            $excerptTruncated .= '...';
+                        }
+                        ?>
+                        <?= htmlspecialchars($excerptTruncated) ?>
                     </p>
                     <a href="#" class="btn btn-link text-primary stretched-link">Baca lebih lanjut</a>
                 </div>

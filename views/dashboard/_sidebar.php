@@ -113,7 +113,7 @@ if (!isset($currentPage)) {
             }
             ?>
             <a class="nav-link <?= $articlesActive ?>" href="<?= $base ?>/dashboard/articles">
-                <i class="bi bi-file-earmark-text"></i> Artikel
+                <i class="bi bi-file-earmark-text"></i> Articles
             </a>
             </li>
             <li class="nav-item">
