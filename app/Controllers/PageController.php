@@ -25,10 +25,14 @@ class PageController extends Controller
      */
     public function howItWorks(): void
     {
-        $this->view('pages/how-it-works', [
+$schemaMarkup = '{"@context":"https://schema.org","@type":"HowTo","name":"Cara Kerja Gudang PC","description":"Cara mudah dan transparan membeli komponen PC, laptop, dan gadget melalui Gudang PC","totalSteps":4,"step":[{"@type":"HowToStep","name":"Cari & Cocokkan Spesifikasi","text":"Temukan produk berdasarkan kategori, merek, dan kode model"},{"@type":"HowToStep","name":"Bandingkan Harga Lintas Marketplace","text":"Cek selisih harga antar toko di Tokopedia, Shopee, TikTok Shop, dan Lazada"},{"@type":"HowToStep","name":"Cek Stok & Reputasi Toko","text":"Pilih penawaran dari Official Store atau mitra toko komputer terverifikasi"},{"@type":"HowToStep","name":"Checkout Aman di Marketplace","text":"Klik menuju toko tujuan dan bayar dengan promo/voucher marketplace pilihan Anda"}],"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apakah Gudang PC menjual barang secara langsung?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Gudang PC berfungsi sebagai mesin pencari dan direktori perbandingan harga. Semua transaksi dilakukan langsung di akun toko resmi pada marketplace terkait."}},{"@type":"Question","name":"Apakah harga yang tertera selalu sama dengan saat checkout?","acceptedAnswer":{"@type":"Answer","text":"Kami memperbarui indeks harga secara berkala. Namun, harga di marketplace dapat berubah sewaktu-waktu mengikuti promo flash sale atau penyesuaian stok. Pastikan Anda mengecek kembali harga akhir pada halaman checkout marketplace."}},{"@type":"Question","name":"Bagaimana cara memastikan produk yang saya beli bergaransi resmi Indonesia?","acceptedAnswer":{"@type":"Answer":"Gudang PC mengelompokkan penawaran dari Official Store dan penjual komputer tepercaya. Selalu pastikan membaca keterangan garansi resmi distributor Indonesia pada deskripsi produk di toko tujuan sebelum membayar."}}]';
+        $seo = [
+            'schema_markup' => $schemaMarkup
+        ];
+        $this->view('pages/how-it-works', array_merge([
             'pageTitle' => 'Cara Kerja',
             'metaDescription' => 'Cara kerja GudangPC.',
-        ]);
+        ], $seo));
     }
 
     /**
