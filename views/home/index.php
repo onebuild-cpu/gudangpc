@@ -129,20 +129,22 @@
                     }
                     ?>
                     <div class="col brand-grid-item">
-                        <div class="brand-item h-100">
-                            <div class="brand-logo-wrapper">
-                                <?php if ($brandLogoPath !== ''): ?>
-                                    <img src="<?= $base . htmlspecialchars($brandLogoPath) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?>" style="max-height: 45px; max-width: 110px; width: auto; height: auto; object-fit: contain;">
-                                <?php else: ?>
-                                    <div class="brand-logo-placeholder">
-                                        <span class="text-muted small">Brand</span>
-                                    </div>
-                                <?php endif; ?>
+                        <a href="<?= $base ?>/brand/<?= htmlspecialchars((string) $brand['slug']) ?>" style="text-decoration: none; color: inherit; display: block;">
+                            <div class="brand-item h-100">
+                                <div class="brand-logo-wrapper">
+                                    <?php if ($brandLogoPath !== ''): ?>
+                                        <img src="<?= $base . htmlspecialchars($brandLogoPath) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?>" style="max-height: 36px; max-width: 75px; width: auto; height: auto; object-fit: contain;">
+                                    <?php else: ?>
+                                        <div class="brand-logo-placeholder">
+                                            <span class="text-muted small">Brand</span>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="brand-name text-center small pt-2">
+                                    <?= htmlspecialchars((string) $brand['name']) ?>
+                                </div>
                             </div>
-                            <div class="brand-name text-center small pt-2">
-                                <?= htmlspecialchars((string) $brand['name']) ?>
-                            </div>
-                        </div>
+                        </a>
                     </div>
                     <?php endforeach; ?>
                 </div>
