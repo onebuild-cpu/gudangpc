@@ -141,9 +141,9 @@ if ($isVisitor) {
                 <li class="nav-item">
                     <a class="nav-link <?= $brandsActive ?>" href="<?= $base ?>/brands">Merek</a>
                 </li>
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                     <a class="nav-link <?= $articlesActive ?>" href="<?= $base ?>/artikel">Artikel</a>
-                </li>
+                </li> -->
                 <li class="nav-item">
                     <a class="nav-link <?= $locationsActive ?>" href="<?= $base ?>/locations">Lokasi Toko</a>
                 </li>
