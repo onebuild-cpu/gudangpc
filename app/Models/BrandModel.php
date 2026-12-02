@@ -48,6 +48,27 @@ class BrandModel extends Model
     }
 
     /**
+     * Return all published brands ordered by name.
+     */
+    public function findPublishedBrands(int $limit = 12): array
+    {
+        if ($limit < 1) {
+            $limit = 12;
+        }
+
+        $sql = "SELECT b.* FROM {$this->table} b
+                WHERE b.status = 'published'
+                ORDER BY b.name ASC
+                LIMIT ?";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(1, $limit, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    /**
      * Check whether a slug is already used by another brand.
      */
     public function slugExists(string $slug, int $ignoreId = 0): bool
