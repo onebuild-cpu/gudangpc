@@ -34,6 +34,20 @@ class ArticleModel extends Model
     }
 
     /**
+     * Get article by slug.
+     */
+    public function findBySlug(string $slug): ?array
+    {
+        $stmt = $this->pdo->prepare("SELECT id, title, slug, excerpt, content, thumbnail, status, seo_title, seo_description, canonical_url, robots_tag, og_description, twitter_description, schema_markup, meta_title, meta_description, created_at, updated_at FROM {$this->table} WHERE slug = ?");
+        $stmt->execute([$slug]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($row) {
+            return $row;
+        }
+        return null;
+    }
+
+    /**
      * Insert new article.
      */
     public function insert(array $data): int

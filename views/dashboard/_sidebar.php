@@ -105,7 +105,18 @@ if (!isset($currentPage)) {
             <a class="nav-link <?= $productsActive ?>" href="<?= $base ?>/dashboard/products">
                 <i class="bi bi-box"></i> Products
             </a>
-        </li>
+            <li class="nav-item">
+            <?php
+            $articlesActive = '';
+            if ($currentPage === 'articles') {
+                $articlesActive = 'active';
+            }
+            ?>
+            <a class="nav-link <?= $articlesActive ?>" href="<?= $base ?>/dashboard/articles">
+                <i class="bi bi-file-earmark-text"></i> Artikel
+            </a>
+            </li>
+            <li class="nav-item">
             <li class="nav-item">
             <?php
             $productImportActive = '';

@@ -47,7 +47,8 @@ class PublicArticleController extends Controller
     {
         $this->requireLogin();
 
-        $article = $this->articleModel->findById('slug', $slug);
+        // Use findById with slug - query by slug directly
+        $article = $this->articleModel->findBySlug($slug);
 
         if (!$article || $article['status'] !== 'published') {
             // Redirect to 404 or home

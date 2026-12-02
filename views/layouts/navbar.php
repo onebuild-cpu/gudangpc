@@ -73,6 +73,11 @@ if (stripos($requestUri, 'brands') === 0) {
     $brandsActive = 'active';
 }
 
+$articlesActive = '';
+if (stripos($requestUri, 'artikel') === 0) {
+    $articlesActive = 'active';
+}
+
 $locationsActive = '';
 if (stripos($requestUri, 'locations') === 0) {
     $locationsActive = 'active';
@@ -135,6 +140,9 @@ if ($isVisitor) {
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?= $brandsActive ?>" href="<?= $base ?>/brands">Merek</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= $articlesActive ?>" href="<?= $base ?>/artikel">Artikel</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?= $locationsActive ?>" href="<?= $base ?>/locations">Lokasi Toko</a>
