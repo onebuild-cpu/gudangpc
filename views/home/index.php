@@ -1,6 +1,50 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
 <?php require_once __DIR__ . '/../layouts/navbar.php'; ?>
 
+<style>
+.brand-grid .brand-grid-item {
+    flex: 0 0 100%;
+    width: 100%;
+}
+@media (min-width: 576px) {
+    .brand-grid .brand-grid-item { flex: 0 0 50%; width: 50%; }
+}
+@media (min-width: 768px) {
+    .brand-grid .brand-grid-item { flex: 0 0 25%; width: 25%; }
+}
+@media (min-width: 992px) {
+    .brand-grid .brand-grid-item { flex: 0 0 12.5%; width: 12.5%; }
+}
+.brand-grid-item {
+    padding: 0 var(--bs-gutter-x);
+}
+.brand-item {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    margin-bottom: 0;
+}
+.brand-logo-wrapper {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+}
+.brand-logo-wrapper img {
+    max-height: 45px;
+    max-width: 110px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+.brand-name {
+    font-size: 0.85em;
+    color: #333;
+    text-align: center;
+}
+</style>
+
 <div>
     <section class="parallax-hero">
         <!-- Layer 1: Background (bottom layer) -->
@@ -78,7 +122,7 @@
             <!-- Popular Brands -->
             <div class="mb-5">
                 <h2 class="section-title fw-bold mb-4">Merek Populer</h2>
-                <div class="row g-2 row-cols-2 row-cols-md-4 row-cols-lg-8">
+                <div class="row g-2 brand-grid">
                     <?php foreach ($brands as $brand): ?>
                     <?php
                     $brandLogoPath = '';
@@ -90,22 +134,19 @@
                         $statusBadge = 'bg-success';
                     }
                     ?>
-                    <div class="col">
-                        <div class="card h-100 border-secondary border">
-                            <div class="card-img">
+                    <div class="col brand-grid-item">
+                        <div class="brand-item h-100">
+                            <div class="brand-logo-wrapper">
                                 <?php if ($brandLogoPath !== ''): ?>
-                                    <img src="<?= $base . htmlspecialchars($brandLogoPath) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?>" class="card-img-top" style="object-fit: contain; height: 50px;">
+                                    <img src="<?= $base . htmlspecialchars($brandLogoPath) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?>" style="max-height: 45px; max-width: 110px; width: auto; height: auto; object-fit: contain;">
                                 <?php else: ?>
-                                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center small">
-                                        <span class="text-muted">Brand</span>
+                                    <div class="brand-logo-placeholder">
+                                        <span class="text-muted small">Brand</span>
                                     </div>
                                 <?php endif; ?>
                             </div>
-                            <div class="card-body">
-                                <h5 class="card-title text-center small"><?= htmlspecialchars((string) $brand['name']) ?></h5>
-                            </div>
-                            <div class="card-footer text-center small">
-                                <span class="badge <?= htmlspecialchars($statusBadge) ?>"><?= htmlspecialchars(ucfirst((string) $brand['status'])) ?></span>
+                            <div class="brand-name text-center small pt-2">
+                                <?= htmlspecialchars((string) $brand['name']) ?>
                             </div>
                         </div>
                     </div>
