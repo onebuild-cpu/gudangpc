@@ -58,7 +58,7 @@ if ($brandDescriptionHtml === '' && isset($fallbackDescription)) {
         }
         ?>
 
-        <div class="row align-items-center mb-5 mt-3">
+        <div class="row align-items-start mb-5 mt-3">
             <div class="col-md-8">
                 <h1 class="fw-bold mb-3"><?= htmlspecialchars((string) $brand['name']) ?></h1>
                 <?php if ($brandDescriptionHtml !== ''): ?>

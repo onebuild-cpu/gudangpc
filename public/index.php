@@ -187,6 +187,15 @@ $router->addRoute('dashboard/stores/(\d+)/delete', 'AdminStoreController', 'dele
 $router->addRoute('dashboard/vendors', 'AdminVendorController', 'index');
 $router->addRoute('dashboard/vendors/create', 'AdminVendorController', 'create');
 $router->addRoute('dashboard/vendors/store', 'AdminVendorController', 'store');
+
+// Articles module (admin, root)
+$router->addRoute('dashboard/articles', 'AdminBlogController', 'index');
+$router->addRoute('dashboard/articles/create', 'AdminBlogController', 'create');
+$router->addRoute('dashboard/articles/store', 'AdminBlogController', 'store');
+$router->addRoute('dashboard/articles/(\d+)/edit', 'AdminBlogController', 'edit');
+$router->addRoute('dashboard/articles/(\d+)/update', 'AdminBlogController', 'update');
+$router->addRoute('dashboard/articles/(\d+)/delete', 'AdminBlogController', 'delete');
+$router->addRoute('dashboard/articles/(\d+)/toggle', 'AdminBlogController', 'toggleStatus');
 $router->addRoute('dashboard/vendors/(\d+)/edit', 'AdminVendorController', 'edit');
 $router->addRoute('dashboard/vendors/(\d+)/update', 'AdminVendorController', 'update');
 $router->addRoute('dashboard/vendors/(\d+)/delete', 'AdminVendorController', 'delete');
@@ -215,6 +224,10 @@ $router->addRoute('dashboard/products/(\d+)/offer/(\d+)/delete', 'AdminProductCo
 // Settings module (admin, root)
 $router->addRoute('dashboard/settings', 'AdminSettingController', 'index');
 $router->addRoute('dashboard/settings/update', 'AdminSettingController', 'update');
+
+// Public article routes
+$router->addRoute('artikel', 'PublicArticleController', 'index');
+$router->addRoute('artikel/([a-z0-9-]+)', 'PublicArticleController', 'show');
 
 // Clean public catalog routes (wildcards must stay last)
 $router->addRoute('([a-z0-9-]+)', 'PublicCategoryController', 'show');

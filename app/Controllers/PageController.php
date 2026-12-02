@@ -14,10 +14,18 @@ class PageController extends Controller
      */
     public function about(): void
     {
-        $this->view('pages/about', [
+        $seo = [
+            'schema_markup' => '{"@context":"https://schema.org","@type":"AboutPage","name":"Gudang PC","url":"https://gudangpc.com","description":"Platform direktori dan pembanding harga komponen PC, laptop, periferal, dan gadget di Indonesia. membantu perakit PC, pekerja kreatif, gamer, maupun pembeli harian menemukan penawaran terbaik secara cepat tanpa harus membuka puluhan tab marketplace satu per satu","author":"Gudang PC"}',
+            '@type' => 'Organization',
+            'url' => 'https://gudangpc.com',
+            'name' => 'Gudang PC',
+            'description' => 'Platform direktori dan pembanding harga komponen PC, laptop, periferal, dan gadget di Indonesia',
+            'logo' => 'https://gudangpc.com/assets/img/logo.png'
+        ];
+        $this->view('pages/about', array_merge([
             'pageTitle' => 'Tentang Kami',
             'metaDescription' => 'Tentang GudangPC.',
-        ]);
+        ], $seo));
     }
 
     /**

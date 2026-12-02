@@ -16,7 +16,7 @@
             <div class="row">
                 <div class="col-md-3 mb-4">
                     <h5 class="fw-bold mb-3"><span class="text-white">Gudang</span><span class="text-danger">PC</span></h5>
-                    <p class="small">GudangPC adalah situs perbandingan harga PC dan gadget terlengkap di Indonesia. Temukan harga terbaik dari Tokopedia, Shopee, dan Lazada.</p>
+                    <p class="small">GudangPC adalah situs perbandingan harga PC dan gadget terlengkap di Indonesia. Temukan harga terbaik dari Tokopedia, Shopee, TikTok Shop, dan Lazada.</p>
                     <div class="d-flex gap-3">
                         <a href="#" class="text-light" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
                         <a href="#" class="text-light" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
@@ -27,11 +27,11 @@
                 <div class="col-md-3 mb-4">
                     <h6 class="fw-bold mb-3">Kategori Populer</h6>
                     <ul class="list-unstyled small">
-                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/gpu">GPU</a></li>
-                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/cpu">CPU</a></li>
-                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/motherboard">Motherboard</a></li>
-                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/ram">RAM</a></li>
-                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/monitor">Monitor</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/laptops-tablets">Laptops & Tablets</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/pc-components">PC Components</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/desktop-and-complete-systems">Desktop & AIO</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/mobile-phones">Mobile Phones</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/monitors-and-displays">Monitor</a></li>
                     </ul>
                 </div>
 
@@ -41,7 +41,7 @@
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/about">Tentang Kami</a></li>
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/how-it-works">Cara Kerja</a></li>
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/contact">Hubungi Kami</a></li>
-                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/blog">Blog</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/artikel">Artikel</a></li>
                     </ul>
                 </div>
 

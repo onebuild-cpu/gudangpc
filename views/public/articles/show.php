@@ -1,0 +1,91 @@
+<?php
+$base = '';
+if (isset($GLOBALS['base'])) {
+    $base = $GLOBALS['base'];
+}
+$nonce = '';
+if (isset($GLOBALS['csp_nonce'])) {
+    $nonce = $GLOBALS['csp_nonce'];
+}
+if (!isset($pageTitle)) {
+    $pageTitle = 'Artikel';
+}
+?>
+<?php require_once __DIR__ . '/../../layouts/header.php'; ?>
+<?php require_once __DIR__ . '/../../layouts/navbar.php'; ?>
+
+<div class="container py-5">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Beranda</a></li>
+            <li class="breadcrumb-item"><a href="/artikel">Artikel</a></li>
+            <li class="breadcrumb-item active" aria-current="page"><?= htmlspecialchars($article['title']) ?></li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Featured image -->
+            <?php if ($article['thumbnail']): ?>
+            <img src="<?= $base . $article['thumbnail'] ?>" class="img-fluid mb-4 rounded" alt="<?= htmlspecialchars($article['title']) ?>" style="height: 400px; object-fit: cover;">
+            <?php else: ?>
+            <div class="mb-4 p-4 rounded" style="background: #f8f9fa; height: 400px; display: flex; align-items: center; justify-content: center; color: #666;">
+                Gambar tidak tersedia
+            </div>
+            <?php endif; ?>
+
+            <article>
+                <header>
+                    <h1 class="fw-bold mb-3"><?= htmlspecialchars($article['title']) ?></h1>
+                    <p class="text-muted small">
+                        <?= date_idn($article['created_at']) ?> • Gudang PC
+                    </p>
+                </header>
+
+                <div class="content-detail">
+                    <?= $article['content'] ?>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <!-- Sidebar: Meta info -->
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Detail Artikel</h5>
+                    <p class="text-muted small">
+                        <?= date_idn($article['created_at']) ?> • <?= $article['status'] === 'published' ? 'Terbit' : 'Draft' ?>
+                    </p>
+                    <hr>
+                    <p class="text-muted small">
+                        <strong>SEO Title:</strong> <?= htmlspecialchars($article['seo_title'] ?? '') ?><br>
+                        <strong>Meta Description:</strong> <?= htmlspecialchars($article['meta_description'] ?? '') ?><br>
+                        <strong>Canonical:</strong> <?= htmlspecialchars($article['canonical_url'] ?? '') ?><br>
+                        <strong>Robots:</strong> <?= htmlspecialchars($article['robots_tag'] ?? 'index') ?>
+                    </p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3">
+                <div class="card-body small">
+                    <h5 class="card-title">Ringkasan</h5>
+                    <p class="card-text">
+                        <?= htmlspecialchars(substr($article['excerpt'], 0, 200) . (strlen($article['excerpt']) > 200 ? '...' : '')) ?>
+                    </p>
+                    <a href="#" class="btn btn-link text-primary stretched-link">Baca lebih lanjut</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JSON-LD Schema Markup di <head> -->
+<script type="application/ld+json" nonce="<?= $nonce ?>">
+<?= $schema ?>
+</script>
+
+<!-- Meta Tags di <head> -->
+<!-- Akan di-render oleh header.php menggunakan variabel dari controller -->
+
+<?php require_once __DIR__ . '/../../layouts/footer.php'; ?>
