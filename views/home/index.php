@@ -39,6 +39,47 @@
 }
 </style>
 
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gudangpc.com/#organization",
+      "name": "GudangPC",
+      "alternateName": "Gudang PC",
+      "url": "https://gudangpc.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://gudangpc.com/favicon.ico"
+      },
+      "description": "GudangPC adalah situs perbandingan harga komponen PC, laptop, smartphone, dan gadget terlengkap di Indonesia dari Tokopedia, Shopee, TikTok Shop, dan Lazada.",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Indonesia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://gudangpc.com/#website",
+      "url": "https://gudangpc.com/",
+      "name": "GudangPC",
+      "description": "Bandingkan Harga PC, Laptop, HP & Gadget di berbagai marketplace Indonesia.",
+      "publisher": {
+        "@id": "https://gudangpc.com/#organization"
+      },
+      "inLanguage": "id-ID",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://gudangpc.com/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+
 <div>
     <section class="parallax-hero">
         <!-- Layer 1: Background (bottom layer) -->

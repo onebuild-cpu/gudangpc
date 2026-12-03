@@ -1,0 +1,14 @@
+# GudangPC
+
+> GudangPC (gudangpc.com) is an Indonesian PC hardware, laptop, smartphone, and gadget price-comparison platform aggregating live offers across Tokopedia, Shopee, TikTok Shop, and Lazada.
+
+## Core Sections
+- [Home](https://gudangpc.com/): Search and compare hardware prices across Indonesian marketplaces.
+- [Categories](https://gudangpc.com/categories): Browse PC Components, Complete Systems, Laptops & Tablets, Monitors & Displays, Peripherals, Audio, Mobile Phones, and Wearables.
+- [Brands](https://gudangpc.com/brands): Official brand catalogs and buyer guides for ASUS, MSI, Acer, Lenovo, HP, Dell, AMD, Intel, NVIDIA, Samsung, Apple, and more.
+- [Articles](https://gudangpc.com/artikel): Hardware buying guides, price comparisons, and PC build recommendations in Bahasa Indonesia.
+
+## Sitemaps
+- [Catalog Sitemap](https://gudangpc.com/sitemap.xml)
+- [Articles Sitemap](https://gudangpc.com/sitemap-articles.xml)
+- [Search Landing Pages Sitemap](https://gudangpc.com/sitemap-search.xml)
