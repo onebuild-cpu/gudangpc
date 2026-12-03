@@ -126,6 +126,7 @@ class AdminBlogController extends Controller
         }
 
         $seo = $this->seoMetaModel->findByMeta('article', $id);
+        $seo = $this->normaliseSeoForForm($seo);
 
         $this->view('dashboard/articles/edit', [
             'pageTitle' => 'Edit Article',
@@ -134,7 +135,8 @@ class AdminBlogController extends Controller
             'loadSummernote' => true,
             'article' => $article,
             'error' => '',
-            'old' => $this->formDataForArticle($article, $seo),
+            'seoMeta' => $seo,
+            'old' => $this->formDataForArticle($article),
         ]);
     }
 
@@ -194,6 +196,7 @@ class AdminBlogController extends Controller
                 $this->deleteThumbnailFile($newFile);
             }
             $seo = $this->seoMetaModel->findByMeta('article', $id);
+            $seo = $this->normaliseSeoForForm($seo);
             $this->view('dashboard/articles/edit', [
                 'pageTitle' => 'Edit Article',
                 'metaDescription' => 'Edit a blog article',
@@ -201,7 +204,8 @@ class AdminBlogController extends Controller
                 'loadSummernote' => true,
                 'article' => $article,
                 'error' => $e->getMessage(),
-                'old' => $this->collectOldInput($this->formDataForArticle($article, $seo)),
+                'seoMeta' => $seo,
+                'old' => $this->collectOldInput($this->formDataForArticle($article)),
             ]);
         }
     }
@@ -354,93 +358,77 @@ class AdminBlogController extends Controller
     private function collectSeoInput(string $slug): array
     {
         $isRoot = isset($_SESSION['role']) && $_SESSION['role'] === 'root';
-        if (!$isRoot) {
-            $rawCustomHeadTags = '';
-            $rawCustomBody = '';
-            $rawCustomFooter = '';
-            $rawSchemaMarkup = '';
-        } else {
-            if (isset($_POST['custom_head_tags'])) { $rawCustomHeadTags = $_POST['custom_head_tags']; }
-            else { $rawCustomHeadTags = ''; }
 
-            if (isset($_POST['custom_body'])) { $rawCustomBody = $_POST['custom_body']; }
-            else { $rawCustomBody = ''; }
+        $seoData = [];
 
-            if (isset($_POST['custom_footer'])) { $rawCustomFooter = $_POST['custom_footer']; }
-            else { $rawCustomFooter = ''; }
-            if (isset($_POST['schema_markup'])) { $rawSchemaMarkup = $_POST['schema_markup']; }
-            else { $rawSchemaMarkup = ''; }
-        }
-
-        $rawSeoTitle = '';
         if (isset($_POST['seo_title'])) {
-            $rawSeoTitle = $_POST['seo_title'];
+            $seoData['seo_title'] = Validator::sanitize($_POST['seo_title'], 255);
         }
-        $seoTitle = Validator::sanitize($rawSeoTitle, 255);
 
-        $rawSeoDescription = '';
         if (isset($_POST['seo_description'])) {
-            $rawSeoDescription = $_POST['seo_description'];
+            $seoData['seo_description'] = Validator::sanitize($_POST['seo_description'], 5000);
         }
-        $seoDescription = Validator::sanitize($rawSeoDescription, 5000);
 
-        $rawCanonicalUrl = '';
         if (isset($_POST['canonical_url'])) {
-            $rawCanonicalUrl = $_POST['canonical_url'];
+            $canonicalUrl = Validator::sanitize($_POST['canonical_url'], 255);
+            if ($canonicalUrl !== '') {
+                if (!Validator::url($canonicalUrl) || !preg_match('#^https?://#i', $canonicalUrl)) {
+                    throw new Exception('Canonical URL is not valid. It must start with http:// or https://. Leave empty to use the page\'s own URL.');
+                }
+            }
+            $seoData['canonical_url'] = $canonicalUrl;
         }
-        $canonicalUrl = Validator::sanitize($rawCanonicalUrl, 255);
 
-        if ($canonicalUrl !== '') {
-            if (!Validator::url($canonicalUrl) || !preg_match('#^https?://#i', $canonicalUrl)) {
-                throw new Exception('Canonical URL is not valid. It must start with http:// or https://. Leave empty to use the page\'s own URL.');
+        if (isset($_POST['robots_tag'])) {
+            $robotsTag = 'index, follow';
+            if ($_POST['robots_tag'] !== '') {
+                $robotsTag = Validator::sanitize($_POST['robots_tag'], 50);
+            }
+            if (!Validator::inArray($robotsTag, ['index, follow', 'noindex, follow', 'index, nofollow', 'noindex, nofollow'])) {
+                throw new Exception('Invalid robots tag.');
+            }
+            $seoData['robots_tag'] = $robotsTag;
+        }
+
+        if (isset($_POST['og_title'])) {
+            $seoData['og_title'] = Validator::sanitize($_POST['og_title'], 255);
+        }
+
+        if (isset($_POST['og_description'])) {
+            $seoData['og_description'] = Validator::sanitize($_POST['og_description'], 5000);
+        }
+
+        if (isset($_POST['twitter_title'])) {
+            $seoData['twitter_title'] = Validator::sanitize($_POST['twitter_title'], 255);
+        }
+
+        if (isset($_POST['twitter_description'])) {
+            $seoData['twitter_description'] = Validator::sanitize($_POST['twitter_description'], 5000);
+        }
+
+        if ($isRoot) {
+            if (isset($_POST['schema_markup'])) {
+                $schemaMarkup = Validator::sanitize($_POST['schema_markup'], 5000);
+                if ($schemaMarkup !== '' && json_decode($schemaMarkup) === null) {
+                    throw new Exception('Schema markup must be valid JSON.');
+                }
+                $seoData['schema_markup'] = $schemaMarkup;
+            }
+
+            if (isset($_POST['custom_head_tags'])) {
+                $seoData['custom_head_tags'] = Validator::sanitize($_POST['custom_head_tags'], 5000, true);
+            }
+
+            if (isset($_POST['custom_body'])) {
+                $seoData['custom_body'] = Validator::sanitize($_POST['custom_body'], 5000, true);
+            }
+
+            if (isset($_POST['custom_footer'])) {
+                $seoData['custom_footer'] = Validator::sanitize($_POST['custom_footer'], 5000, true);
             }
         }
 
-        $robotsTag = 'index, follow';
-        if (isset($_POST['robots_tag']) && $_POST['robots_tag'] !== '') {
-            $robotsTag = Validator::sanitize($_POST['robots_tag'], 50);
-        }
-        if (!Validator::inArray($robotsTag, ['index, follow', 'noindex, follow', 'index, nofollow', 'noindex, nofollow'])) {
-            throw new Exception('Invalid robots tag.');
-        }
-
-        $rawOgDescription = '';
-        if (isset($_POST['og_description'])) {
-            $rawOgDescription = $_POST['og_description'];
-        }
-        $ogDescription = Validator::sanitize($rawOgDescription, 5000);
-
-        $rawTwitterDescription = '';
-        if (isset($_POST['twitter_description'])) {
-            $rawTwitterDescription = $_POST['twitter_description'];
-        }
-        $twitterDescription = Validator::sanitize($rawTwitterDescription, 5000);
-
-        // custom HTML fields are root-only; populated above.
-        $schemaMarkup = Validator::sanitize($rawSchemaMarkup, 5000);
-
-        if ($schemaMarkup !== '' && json_decode($schemaMarkup) === null) {
-            throw new Exception('Schema markup must be valid JSON.');
-        }
-
-        $customHeadTags = Validator::sanitize($rawCustomHeadTags, 5000, true);
-
-        $customBody = Validator::sanitize($rawCustomBody, 5000, true);
-
-        $customFooter = Validator::sanitize($rawCustomFooter, 5000, true);
-
-        return [
-            'seo_title' => $seoTitle,
-            'seo_description' => $seoDescription,
-            'canonical_url' => $canonicalUrl,
-            'robots_tag' => $robotsTag,
-            'og_description' => $ogDescription,
-            'twitter_description' => $twitterDescription,
-            'schema_markup' => $schemaMarkup,
-            'custom_head_tags' => $customHeadTags,
-            'custom_body' => $customBody,
-            'custom_footer' => $customFooter,
-        ];
+        return $seoData;
     }
 
     /**
@@ -456,85 +444,41 @@ class AdminBlogController extends Controller
     }
 
     /**
-     * Return article data for form repopulation including SEO fields from SeoMetaModel.
+     * Return article data for form repopulation.
      */
-    private function formDataForArticle(array $article, $seo): array
+    private function formDataForArticle(array $article): array
     {
-        if (!is_array($seo)) {
-            $seo = [];
+        $title = '';
+        if (isset($article['title'])) {
+            $title = $article['title'];
         }
-
-        $title = $article['title'];
-        if (!isset($title)) {
-            $title = '';
+        $slug = '';
+        if (isset($article['slug'])) {
+            $slug = $article['slug'];
         }
-        $slug = $article['slug'];
-        if (!isset($slug)) {
-            $slug = '';
+        $excerpt = '';
+        if (isset($article['excerpt'])) {
+            $excerpt = $article['excerpt'];
         }
-        $excerpt = $article['excerpt'];
-        if (!isset($excerpt)) {
-            $excerpt = '';
+        $content = '';
+        if (isset($article['content'])) {
+            $content = $article['content'];
         }
-        $content = $article['content'];
-        if (!isset($content)) {
-            $content = '';
+        $thumbnail = '';
+        if (isset($article['thumbnail'])) {
+            $thumbnail = $article['thumbnail'];
         }
-        $thumbnail = $article['thumbnail'];
-        if (!isset($thumbnail)) {
-            $thumbnail = '';
+        $status = 'draft';
+        if (isset($article['status'])) {
+            $status = $article['status'];
         }
-        $status = $article['status'];
-        if (!isset($status)) {
-            $status = 'draft';
+        $metaTitle = '';
+        if (isset($article['meta_title'])) {
+            $metaTitle = $article['meta_title'];
         }
-        $seoTitle = $seo['seo_title'];
-        if (!isset($seoTitle)) {
-            $seoTitle = '';
-        }
-        $seoDescription = $seo['seo_description'];
-        if (!isset($seoDescription)) {
-            $seoDescription = '';
-        }
-        $canonicalUrl = $seo['canonical_url'];
-        if (!isset($canonicalUrl)) {
-            $canonicalUrl = '';
-        }
-        $robotsTag = $seo['robots_tag'];
-        if (!isset($robotsTag)) {
-            $robotsTag = 'index, follow';
-        }
-        $ogDescription = $seo['og_description'];
-        if (!isset($ogDescription)) {
-            $ogDescription = '';
-        }
-        $twitterDescription = $seo['twitter_description'];
-        if (!isset($twitterDescription)) {
-            $twitterDescription = '';
-        }
-        $schemaMarkup = $seo['schema_markup'];
-        if (!isset($schemaMarkup)) {
-            $schemaMarkup = '';
-        }
-        $customHeadTags = $seo['custom_head_tags'];
-        if (!isset($customHeadTags)) {
-            $customHeadTags = '';
-        }
-        $customBody = $seo['custom_body'];
-        if (!isset($customBody)) {
-            $customBody = '';
-        }
-        $customFooter = $seo['custom_footer'];
-        if (!isset($customFooter)) {
-            $customFooter = '';
-        }
-        $metaTitle = $article['meta_title'];
-        if (!isset($metaTitle)) {
-            $metaTitle = '';
-        }
-        $metaDescription = $article['meta_description'];
-        if (!isset($metaDescription)) {
-            $metaDescription = '';
+        $metaDescription = '';
+        if (isset($article['meta_description'])) {
+            $metaDescription = $article['meta_description'];
         }
 
         return [
@@ -544,19 +488,39 @@ class AdminBlogController extends Controller
             'content' => $content,
             'thumbnail' => $thumbnail,
             'status' => $status,
-            'seo_title' => $seoTitle,
-            'seo_description' => $seoDescription,
-            'canonical_url' => $canonicalUrl,
-            'robots_tag' => $robotsTag,
-            'og_description' => $ogDescription,
-            'twitter_description' => $twitterDescription,
-            'schema_markup' => $schemaMarkup,
-            'custom_head_tags' => $customHeadTags,
-            'custom_body' => $customBody,
-            'custom_footer' => $customFooter,
             'meta_title' => $metaTitle,
             'meta_description' => $metaDescription,
         ];
+    }
+
+    /**
+     * Clear legacy default descriptions so the form leaves them empty.
+     */
+    private function normaliseSeoForForm(?array $seo): ?array
+    {
+        if ($seo === null) {
+            return null;
+        }
+
+        $legacyDefaults = [
+            'Edit a product brand',
+            'Create a new product brand',
+            'Edit a product category',
+            'Create a new product category',
+        ];
+
+        if (isset($seo['og_description'])) {
+            if (in_array((string) $seo['og_description'], $legacyDefaults, true)) {
+                $seo['og_description'] = '';
+            }
+        }
+        if (isset($seo['twitter_description'])) {
+            if (in_array((string) $seo['twitter_description'], $legacyDefaults, true)) {
+                $seo['twitter_description'] = '';
+            }
+        }
+
+        return $seo;
     }
 
     /**
@@ -575,8 +539,8 @@ class AdminBlogController extends Controller
             'seo_description' => '',
             'canonical_url' => '',
             'robots_tag' => 'index, follow',
-            'og_description' => $this->settingModel->getValue('default_og_desc'),
-            'twitter_description' => $this->settingModel->getValue('default_twitter_desc'),
+            'og_description' => '',
+            'twitter_description' => '',
             'schema_markup' => $this->settingModel->getValue('default_schema'),
             'custom_head_tags' => $this->settingModel->getValue('default_custom_head'),
             'custom_body' => $this->settingModel->getValue('default_custom_body'),

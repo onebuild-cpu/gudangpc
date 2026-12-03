@@ -46,54 +46,81 @@ if (isset($old['status'])) {
     $statusValue = $old['status'];
 }
 
+if (!isset($seoMeta)) {
+    $seoMeta = [];
+}
+if (!is_array($seoMeta)) {
+    $seoMeta = [];
+}
+
 $seoTitleValue = '';
 if (isset($old['seo_title'])) {
-    $seoTitleValue = $old['seo_title'];
+    $seoTitleValue = (string) $old['seo_title'];
+} elseif (isset($seoMeta['seo_title'])) {
+    $seoTitleValue = (string) $seoMeta['seo_title'];
 }
 
 $seoDescriptionValue = '';
 if (isset($old['seo_description'])) {
-    $seoDescriptionValue = $old['seo_description'];
+    $seoDescriptionValue = (string) $old['seo_description'];
+} elseif (isset($seoMeta['seo_description'])) {
+    $seoDescriptionValue = (string) $seoMeta['seo_description'];
 }
 
 $canonicalUrlValue = '';
 if (isset($old['canonical_url'])) {
-    $canonicalUrlValue = $old['canonical_url'];
+    $canonicalUrlValue = (string) $old['canonical_url'];
+} elseif (isset($seoMeta['canonical_url'])) {
+    $canonicalUrlValue = (string) $seoMeta['canonical_url'];
 }
 
 $robotsTagValue = 'index, follow';
 if (isset($old['robots_tag']) && $old['robots_tag'] !== '') {
-    $robotsTagValue = $old['robots_tag'];
+    $robotsTagValue = (string) $old['robots_tag'];
+} elseif (isset($seoMeta['robots_tag']) && $seoMeta['robots_tag'] !== '') {
+    $robotsTagValue = (string) $seoMeta['robots_tag'];
 }
 
 $ogDescriptionValue = '';
 if (isset($old['og_description'])) {
-    $ogDescriptionValue = $old['og_description'];
+    $ogDescriptionValue = (string) $old['og_description'];
+} elseif (isset($seoMeta['og_description'])) {
+    $ogDescriptionValue = (string) $seoMeta['og_description'];
 }
 
 $twitterDescriptionValue = '';
 if (isset($old['twitter_description'])) {
-    $twitterDescriptionValue = $old['twitter_description'];
+    $twitterDescriptionValue = (string) $old['twitter_description'];
+} elseif (isset($seoMeta['twitter_description'])) {
+    $twitterDescriptionValue = (string) $seoMeta['twitter_description'];
 }
 
 $schemaMarkupValue = '';
 if (isset($old['schema_markup'])) {
-    $schemaMarkupValue = $old['schema_markup'];
+    $schemaMarkupValue = (string) $old['schema_markup'];
+} elseif (isset($seoMeta['schema_markup'])) {
+    $schemaMarkupValue = (string) $seoMeta['schema_markup'];
 }
 
 $customHeadTagsValue = '';
 if (isset($old['custom_head_tags'])) {
-    $customHeadTagsValue = $old['custom_head_tags'];
+    $customHeadTagsValue = (string) $old['custom_head_tags'];
+} elseif (isset($seoMeta['custom_head_tags'])) {
+    $customHeadTagsValue = (string) $seoMeta['custom_head_tags'];
 }
 
 $customBodyValue = '';
 if (isset($old['custom_body'])) {
-    $customBodyValue = $old['custom_body'];
+    $customBodyValue = (string) $old['custom_body'];
+} elseif (isset($seoMeta['custom_body'])) {
+    $customBodyValue = (string) $seoMeta['custom_body'];
 }
 
 $customFooterValue = '';
 if (isset($old['custom_footer'])) {
-    $customFooterValue = $old['custom_footer'];
+    $customFooterValue = (string) $old['custom_footer'];
+} elseif (isset($seoMeta['custom_footer'])) {
+    $customFooterValue = (string) $seoMeta['custom_footer'];
 }
 
 $thumbnailValue = '';
