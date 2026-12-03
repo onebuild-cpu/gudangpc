@@ -49,12 +49,13 @@ if (isset($GLOBALS['seo_defaults']) && is_array($GLOBALS['seo_defaults'])) {
 } elseif (isset($pdo) && $pdo instanceof \PDO) {
     try {
         $seoModelForLayout = new \App\Models\SeoMetaModel($pdo);
-        $fetchedDefaults = $seoModelForLayout->findByEntity('default', 0);
+        $fetchedDefaults = $seoModelForLayout->findByMeta('default', 0);
         if (is_array($fetchedDefaults)) {
             $seoDefaults = $fetchedDefaults;
             $GLOBALS['seo_defaults'] = $fetchedDefaults;
         }
     } catch (\Throwable $e) {
+        error_log('SEO defaults load failed: ' . $e->getMessage());
         $seoDefaults = null;
     }
 }
