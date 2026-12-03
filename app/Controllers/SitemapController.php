@@ -7,17 +7,19 @@ use App\Core\Dotenv;
 use App\Models\ProductModel;
 use App\Models\CategoryModel;
 use App\Models\BrandModel;
-use App\Models\SearchCacheModel;
+use App\Models\ArticleModel;
+use App\Models\SearchLandingPageModel;
 
 /**
- * Outputs the XML sitemap for the public catalog.
+ * Outputs the public XML sitemaps.
  */
 class SitemapController extends Controller
 {
     private ProductModel $productModel;
     private CategoryModel $categoryModel;
     private BrandModel $brandModel;
-    private SearchCacheModel $searchCacheModel;
+    private ArticleModel $articleModel;
+    private SearchLandingPageModel $searchLandingPageModel;
 
     /**
      * Inject the database connection and build the catalog models.
@@ -28,21 +30,18 @@ class SitemapController extends Controller
         $this->productModel = new ProductModel($pdo);
         $this->categoryModel = new CategoryModel($pdo);
         $this->brandModel = new BrandModel($pdo);
-        $this->searchCacheModel = new SearchCacheModel($pdo);
+        $this->articleModel = new ArticleModel($pdo);
+        $this->searchLandingPageModel = new SearchLandingPageModel($pdo);
     }
 
     /**
-     * Print the sitemap with every public catalog URL.
+     * Print the core catalog sitemap.
      */
     public function index(): void
     {
-        $base = Dotenv::get('APP_URL', '');
-        $base = rtrim((string) $base, '/');
-
+        $base = $this->appBaseUrl();
         if ($base === '') {
-            http_response_code(500);
-            header('Content-Type: text/plain; charset=UTF-8');
-            echo 'APP_URL is not set';
+            $this->renderMissingBase();
             return;
         }
 
@@ -91,23 +90,106 @@ class SitemapController extends Controller
             $urls[] = ['loc' => $base . '/' . $categorySlug . '/' . $productSlug, 'lastmod' => $lastmod];
         }
 
-        foreach ($this->searchCacheModel->getForSitemap() as $cache) {
-            $querySlug = '';
-            if (isset($cache['query_slug'])) {
-                $querySlug = (string) $cache['query_slug'];
+        $this->renderSitemap($urls);
+    }
+
+    /**
+     * Print the published article sitemap.
+     */
+    public function articles(): void
+    {
+        $base = $this->appBaseUrl();
+        if ($base === '') {
+            $this->renderMissingBase();
+            return;
+        }
+
+        $urls = [];
+        $urls[] = ['loc' => $base . '/artikel', 'lastmod' => ''];
+
+        foreach ($this->articleModel->findAllPublished('updated_at DESC') as $article) {
+            $slug = '';
+            if (isset($article['slug'])) {
+                $slug = (string) $article['slug'];
             }
-            if ($querySlug === '') {
+            if ($slug === '') {
                 continue;
             }
 
             $lastmod = '';
-            if (isset($cache['updated_at']) && $cache['updated_at'] !== null) {
-                $lastmod = str_replace(' ', 'T', (string) $cache['updated_at']);
+            if (isset($article['updated_at']) && $article['updated_at'] !== null) {
+                $lastmod = str_replace(' ', 'T', (string) $article['updated_at']);
+            } elseif (isset($article['created_at']) && $article['created_at'] !== null) {
+                $lastmod = str_replace(' ', 'T', (string) $article['created_at']);
             }
-            $urls[] = ['loc' => $base . '/search/' . $querySlug, 'lastmod' => $lastmod];
+
+            $urls[] = ['loc' => $base . '/artikel/' . $slug, 'lastmod' => $lastmod];
         }
 
-        header('Content-Type: application/xml; charset=UTF-8');
+        $this->renderSitemap($urls);
+    }
+
+    /**
+     * Print the promoted search landing page sitemap.
+     */
+    public function search(): void
+    {
+        $base = $this->appBaseUrl();
+        if ($base === '') {
+            $this->renderMissingBase();
+            return;
+        }
+
+        $urls = [];
+        foreach ($this->searchLandingPageModel->getPromotedForSitemap() as $landing) {
+            $slug = '';
+            if (isset($landing['slug'])) {
+                $slug = (string) $landing['slug'];
+            }
+            if ($slug === '') {
+                continue;
+            }
+
+            $lastmod = '';
+            if (isset($landing['updated_at']) && $landing['updated_at'] !== null) {
+                $lastmod = str_replace(' ', 'T', (string) $landing['updated_at']);
+            } elseif (isset($landing['promoted_at']) && $landing['promoted_at'] !== null) {
+                $lastmod = str_replace(' ', 'T', (string) $landing['promoted_at']);
+            }
+
+            $urls[] = ['loc' => $base . '/search/' . $slug, 'lastmod' => $lastmod];
+        }
+
+        $this->renderSitemap($urls);
+    }
+
+    /**
+     * Return the configured absolute site URL without a trailing slash.
+     */
+    private function appBaseUrl(): string
+    {
+        $base = Dotenv::get('APP_URL', '');
+        $base = rtrim((string) $base, '/');
+
+        return $base;
+    }
+
+    /**
+     * Return a plain-text error when APP_URL is missing.
+     */
+    private function renderMissingBase(): void
+    {
+        http_response_code(500);
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo 'APP_URL is not set';
+    }
+
+    /**
+     * Print a valid XML urlset for the given URL rows.
+     */
+    private function renderSitemap(array $urls): void
+    {
+        header('Content-Type: application/xml; charset=utf-8');
 
         echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";

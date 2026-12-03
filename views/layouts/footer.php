@@ -33,6 +33,12 @@
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/mobile-phones">Mobile Phones</a></li>
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/monitors-and-displays">Monitor</a></li>
                     </ul>
+                    <h6 class="fw-bold mb-3">Sitemap</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap.xml">Sitemap</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap-articles.xml">Articles Sitemap</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap-search.xml">Search Sitemap</a></li>
+                    </ul>
                 </div>
 
                 <div class="col-md-3 mb-4">

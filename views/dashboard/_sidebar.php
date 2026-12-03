@@ -135,7 +135,7 @@ if (!isset($currentPage)) {
             }
             ?>
             <li class="nav-item">
-                <a class="nav-link <?= $searchActive ?>" href="<?= $base ?>/dashboard/search">
+                <a class="nav-link <?= $searchActive ?>" href="<?= $base ?>/dashboard/search-analytics">
                     <i class="bi bi-search"></i> Search Analytics
                 </a>
             </li>

@@ -12,7 +12,7 @@ if (!isset($pageTitle)) {
     $pageTitle = 'Search Analytics';
 }
 if (!isset($metaDescription)) {
-    $metaDescription = 'Review visitor search queries and sitemap visibility';
+    $metaDescription = 'Review visitor search queries, promote landing pages, and control sitemap visibility';
 }
 if (!isset($queries)) {
     $queries = [];
@@ -53,10 +53,10 @@ if ($total > 0) {
 
         <section class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
             <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                <h1 class="h2">Search Analytics</h1>
+                <h1 class="h2">Search Analytics &amp; Landing Pages</h1>
             </div>
 
-            <form method="GET" action="<?= $base ?>/dashboard/search" class="row g-2 mb-4">
+            <form method="GET" action="<?= $base ?>/dashboard/search-analytics" class="row g-2 mb-4">
                 <div class="col-12 col-md-6">
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-search"></i></span>
@@ -66,7 +66,7 @@ if ($total > 0) {
                 </div>
                 <?php if ($search !== ''): ?>
                 <div class="col-12 col-md-3">
-                    <a class="btn btn-outline-secondary w-100" href="<?= $base ?>/dashboard/search">Clear</a>
+                    <a class="btn btn-outline-secondary w-100" href="<?= $base ?>/dashboard/search-analytics">Clear</a>
                 </div>
                 <?php endif; ?>
             </form>
@@ -76,16 +76,18 @@ if ($total > 0) {
                     <thead>
                         <tr>
                             <th scope="col">Query Text</th>
-                            <th scope="col">Result Count</th>
+                            <th scope="col">Matching Products</th>
+                            <th scope="col">Cached Results</th>
                             <th scope="col">Tanggal Dibuat</th>
                             <th scope="col">Status Sitemap</th>
+                            <th scope="col">Landing Page</th>
                             <th scope="col" class="text-end">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                     <?php if (empty($queries)): ?>
                         <tr>
-                            <td colspan="5" class="text-center text-muted">No search queries found.</td>
+                            <td colspan="7" class="text-center text-muted">No search queries found.</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($queries as $queryRow): ?>
@@ -98,6 +100,11 @@ if ($total > 0) {
                             $queryText = '';
                             if (isset($queryRow['query_text'])) {
                                 $queryText = (string) $queryRow['query_text'];
+                            }
+
+                            $matchingProducts = 0;
+                            if (isset($queryRow['matching_products'])) {
+                                $matchingProducts = (int) $queryRow['matching_products'];
                             }
 
                             $resultCount = 0;
@@ -114,6 +121,18 @@ if ($total > 0) {
                             if (isset($queryRow['is_indexed'])) {
                                 if ((int) $queryRow['is_indexed'] === 1) {
                                     $isIndexed = true;
+                                }
+                            }
+
+                            $landingSlug = '';
+                            if (isset($queryRow['landing_slug'])) {
+                                $landingSlug = (string) $queryRow['landing_slug'];
+                            }
+
+                            $isPromoted = false;
+                            if (isset($queryRow['is_promoted'])) {
+                                if ($queryRow['is_promoted']) {
+                                    $isPromoted = true;
                                 }
                             }
 
@@ -135,17 +154,46 @@ if ($total > 0) {
                             ?>
                         <tr>
                             <td><?= htmlspecialchars($queryText) ?></td>
+                            <td><?= $matchingProducts ?> products</td>
                             <td><?= $resultCount ?></td>
                             <td><?= htmlspecialchars($createdAt) ?></td>
                             <td><span class="badge <?= $sitemapBadgeClass ?>"><?= htmlspecialchars($sitemapLabel) ?></span></td>
+                            <td>
+                                <?php if ($isPromoted && $landingSlug !== ''): ?>
+                                    <span class="badge bg-primary">Promoted</span>
+                                    <a class="small ms-1" href="<?= $base ?>/search/<?= htmlspecialchars($landingSlug) ?>" target="_blank" rel="noopener">/search/<?= htmlspecialchars($landingSlug) ?></a>
+                                <?php else: ?>
+                                    <span class="badge bg-secondary">Not promoted</span>
+                                <?php endif; ?>
+                            </td>
                             <td class="text-end">
-                                <form method="POST" action="<?= $base ?>/dashboard/search/<?= $rowId ?>/toggle" class="d-inline">
-                                    <?= \App\Core\CsrfProtection::getHiddenInput() ?>
-                                    <input type="hidden" name="status" value="<?= htmlspecialchars($toggleStatus) ?>">
-                                    <button type="submit" class="btn btn-sm <?= $toggleButtonClass ?>">
-                                        <i class="bi <?= $toggleIcon ?>"></i> <?= htmlspecialchars($toggleLabel) ?>
-                                    </button>
-                                </form>
+                                <div class="d-flex flex-wrap gap-1 justify-content-end">
+                                    <form method="POST" action="<?= $base ?>/dashboard/search-analytics/<?= $rowId ?>/toggle" class="d-inline">
+                                        <?= \App\Core\CsrfProtection::getHiddenInput() ?>
+                                        <input type="hidden" name="status" value="<?= htmlspecialchars($toggleStatus) ?>">
+                                        <button type="submit" class="btn btn-sm <?= $toggleButtonClass ?>">
+                                            <i class="bi <?= $toggleIcon ?>"></i> <?= htmlspecialchars($toggleLabel) ?>
+                                        </button>
+                                    </form>
+                                    <?php if ($isPromoted): ?>
+                                        <a class="btn btn-sm btn-outline-secondary" href="<?= $base ?>/dashboard/search-analytics/<?= $rowId ?>/edit">
+                                            <i class="bi bi-pencil"></i> Edit SEO
+                                        </a>
+                                        <form method="POST" action="<?= $base ?>/dashboard/search-analytics/<?= $rowId ?>/unpromote" class="d-inline">
+                                            <?= \App\Core\CsrfProtection::getHiddenInput() ?>
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-x-circle"></i> Unpromote
+                                            </button>
+                                        </form>
+                                    <?php else: ?>
+                                        <form method="POST" action="<?= $base ?>/dashboard/search-analytics/<?= $rowId ?>/promote" class="d-inline">
+                                            <?= \App\Core\CsrfProtection::getHiddenInput() ?>
+                                            <button type="submit" class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-rocket-takeoff"></i> Promote to Landing Page
+                                            </button>
+                                        </form>
+                                    <?php endif; ?>
+                                </div>
                             </td>
                         </tr>
                         <?php endforeach; ?>
@@ -169,7 +217,7 @@ if ($total > 0) {
                     ?>
                     <?php if (!$isDisabledPrev): ?>
                     <li class="page-item">
-                        <a class="page-link" href="<?= $base ?>/dashboard/search?page=<?= $page - 1 ?>&search=<?= urlencode($search) ?>" aria-label="Previous">
+                        <a class="page-link" href="<?= $base ?>/dashboard/search-analytics?page=<?= $page - 1 ?>&search=<?= urlencode($search) ?>" aria-label="Previous">
                             <span aria-hidden="true">«</span>
                         </a>
                     </li>
@@ -182,12 +230,12 @@ if ($total > 0) {
                         }
                         ?>
                         <li class="<?= $pageItemClass ?>">
-                            <a class="page-link" href="<?= $base ?>/dashboard/search?page=<?= $i ?>&search=<?= urlencode($search) ?>"><?= $i ?></a>
+                            <a class="page-link" href="<?= $base ?>/dashboard/search-analytics?page=<?= $i ?>&search=<?= urlencode($search) ?>"><?= $i ?></a>
                         </li>
                     <?php endfor; ?>
                     <?php if (!$isDisabledNext): ?>
                     <li class="page-item">
-                        <a class="page-link" href="<?= $base ?>/dashboard/search?page=<?= $page + 1 ?>&search=<?= urlencode($search) ?>" aria-label="Next">
+                        <a class="page-link" href="<?= $base ?>/dashboard/search-analytics?page=<?= $page + 1 ?>&search=<?= urlencode($search) ?>" aria-label="Next">
                             <span aria-hidden="true">»</span>
                         </a>
                     </li>

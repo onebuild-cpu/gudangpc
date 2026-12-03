@@ -21,6 +21,18 @@ if (!isset($products)) {
     $products = [];
 }
 
+$headingValue = '';
+if (isset($heading)) {
+    $headingValue = (string) $heading;
+}
+
+$showSortFormValue = true;
+if (isset($showSortForm)) {
+    if (!$showSortForm) {
+        $showSortFormValue = false;
+    }
+}
+
 $sortValue = 'newest';
 if (isset($sort)) {
     $sortValue = (string) $sort;
@@ -52,9 +64,14 @@ $resultLabel = 'hasil';
             <p class="text-muted">Masukkan kata kunci untuk mencari produk.</p>
             <a class="btn btn-primary" href="<?= $base ?>/categories">Jelajahi semua kategori</a>
         <?php else: ?>
-            <h1 class="fw-bold mb-2">Hasil pencarian untuk: <?= htmlspecialchars((string) $query) ?></h1>
+            <?php if ($headingValue !== ''): ?>
+                <h1 class="fw-bold mb-2"><?= htmlspecialchars($headingValue) ?></h1>
+            <?php else: ?>
+                <h1 class="fw-bold mb-2">Hasil pencarian untuk: <?= htmlspecialchars((string) $query) ?></h1>
+            <?php endif; ?>
             <p class="text-muted mb-4"><?= $totalValue ?> <?= $resultLabel ?></p>
 
+            <?php if ($showSortFormValue): ?>
             <form method="GET" action="<?= $base ?>/search" class="d-flex align-items-center gap-2 mb-3">
                 <input type="hidden" name="q" value="<?= htmlspecialchars((string) $query) ?>">
                 <label class="form-label mb-0 small text-muted" for="sort">Urutkan</label>
@@ -65,6 +82,7 @@ $resultLabel = 'hasil';
                 </select>
                 <button type="submit" class="btn btn-sm btn-outline-secondary">Urutkan</button>
             </form>
+            <?php endif; ?>
 
             <?php if (empty($products)): ?>
                 <p class="text-muted mb-2">Tidak ada hasil untuk "<?= htmlspecialchars((string) $query) ?>".</p>

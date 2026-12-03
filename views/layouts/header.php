@@ -22,6 +22,18 @@ if (!isset($loadSummernote)) {
     $loadSummernote = false;
 }
 
+$documentTitle = $pageTitle . ' - GudangPC';
+$titleHasBrand = false;
+if (stripos($pageTitle, 'Gudang PC') !== false) {
+    $titleHasBrand = true;
+}
+if (stripos($pageTitle, 'GudangPC') !== false) {
+    $titleHasBrand = true;
+}
+if ($titleHasBrand) {
+    $documentTitle = $pageTitle;
+}
+
 // Optional SEO variables supplied by public controllers.
 if (!isset($seo)) {
     $seo = null;
@@ -130,7 +142,7 @@ if ($seo !== null) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($pageTitle) ?> - GudangPC</title>
+    <title><?= htmlspecialchars($documentTitle) ?></title>
     <meta name="description" content="<?= htmlspecialchars($metaDescription) ?>">
     <meta name="robots" content="<?= htmlspecialchars($robotsValue) ?>">
     <?php if ($canonicalUrl !== ''): ?>

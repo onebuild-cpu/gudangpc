@@ -8,10 +8,12 @@ Disallow: /logout
 Disallow: /register
 Disallow: /member
 Disallow: /go/
-Disallow: /search
+Disallow: /search?
 Disallow: /wishlist/
 
 Sitemap: https://gudangpc.com/sitemap.xml
+Sitemap: https://gudangpc.com/sitemap-articles.xml
+Sitemap: https://gudangpc.com/sitemap-search.xml
 
 
 # =========================
@@ -24,7 +26,7 @@ Disallow: /logout
 Disallow: /register
 Disallow: /member
 Disallow: /go/
-Disallow: /search
+Disallow: /search?
 Disallow: /wishlist/
 
 
@@ -38,7 +40,7 @@ Disallow: /logout
 Disallow: /register
 Disallow: /member
 Disallow: /go/
-Disallow: /search
+Disallow: /search?
 Disallow: /wishlist/
 
 User-agent: CloudVertexBot
@@ -48,7 +50,7 @@ Disallow: /logout
 Disallow: /register
 Disallow: /member
 Disallow: /go/
-Disallow: /search
+Disallow: /search?
 Disallow: /wishlist/
 
 
@@ -62,7 +64,7 @@ Disallow: /logout
 Disallow: /register
 Disallow: /member
 Disallow: /go/
-Disallow: /search
+Disallow: /search?
 Disallow: /wishlist/
 
 
@@ -76,7 +78,7 @@ Disallow: /logout
 Disallow: /register
 Disallow: /member
 Disallow: /go/
-Disallow: /search
+Disallow: /search?
 Disallow: /wishlist/
 
 
@@ -90,7 +92,7 @@ Disallow: /logout
 Disallow: /register
 Disallow: /member
 Disallow: /go/
-Disallow: /search
+Disallow: /search?
 Disallow: /wishlist/
 
 
@@ -104,5 +106,5 @@ Disallow: /logout
 Disallow: /register
 Disallow: /member
 Disallow: /go/
-Disallow: /search
+Disallow: /search?
 Disallow: /wishlist/

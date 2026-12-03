@@ -100,6 +100,8 @@ $router->addRoute('artikel', 'PublicArticleController', 'index');
 $router->addRoute('artikel/([a-z0-9-]+)', 'PublicArticleController', 'show');
 $router->addRoute('go/(\d+)', 'PublicProductController', 'go');
 $router->addRoute('sitemap\.xml', 'SitemapController', 'index');
+$router->addRoute('sitemap-articles\.xml', 'SitemapController', 'articles');
+$router->addRoute('sitemap-search\.xml', 'SitemapController', 'search');
 
 // Static informational and legal pages
 $router->addRoute('about', 'PageController', 'about');
@@ -145,6 +147,12 @@ $router->addRoute('dashboard/clicks', 'DashboardController', 'clicks');
 // Search analytics module (admin, root)
 $router->addRoute('dashboard/search', 'AdminSearchController', 'index');
 $router->addRoute('dashboard/search/(\d+)/toggle', 'AdminSearchController', 'toggleSitemap');
+$router->addRoute('dashboard/search-analytics', 'AdminSearchController', 'index');
+$router->addRoute('dashboard/search-analytics/(\d+)/toggle', 'AdminSearchController', 'toggleSitemap');
+$router->addRoute('dashboard/search-analytics/(\d+)/promote', 'AdminSearchController', 'promote');
+$router->addRoute('dashboard/search-analytics/(\d+)/unpromote', 'AdminSearchController', 'unpromote');
+$router->addRoute('dashboard/search-analytics/(\d+)/edit', 'AdminSearchController', 'editSeo');
+$router->addRoute('dashboard/search-analytics/(\d+)/update', 'AdminSearchController', 'updateSeo');
 
 // Admin users module (root only)
 $router->addRoute('dashboard/admins', 'AdminUserController', 'index');
