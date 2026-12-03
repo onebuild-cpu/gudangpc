@@ -35,9 +35,9 @@
                     </ul>
                     <h6 class="fw-bold mb-3">Sitemap</h6>
                     <ul class="list-unstyled small">
-                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap.xml">Sitemap</a></li>
-                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap-articles.xml">Articles Sitemap</a></li>
-                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap-search.xml">Search Sitemap</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap.xml" target="_blank">Sitemap</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap-articles.xml" target="_blank">Articles Sitemap</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap-search.xml" target="_blank">Search Sitemap</a></li>
                     </ul>
                 </div>
 
