@@ -1,0 +1,52 @@
+$body = @{
+    host        = "gudangpc.com"
+    key         = "f29be7cee6844e189535828fcd701327"
+    keyLocation = "https://gudangpc.com/f29be7cee6844e189535828fcd701327.txt"
+    urlList     = @(
+        "https://gudangpc.com/",
+        "https://gudangpc.com/categories",
+        "https://gudangpc.com/brands",
+
+        "https://gudangpc.com/audio",
+        "https://gudangpc.com/cameras-and-smart-devices",
+        "https://gudangpc.com/desktop-and-complete-systems",
+        "https://gudangpc.com/gaming",
+        "https://gudangpc.com/laptops-tablets",
+        "https://gudangpc.com/mobile-phones",
+        "https://gudangpc.com/monitors-and-displays",
+        "https://gudangpc.com/networking",
+        "https://gudangpc.com/pc-components",
+        "https://gudangpc.com/peripherals",
+        "https://gudangpc.com/power-and-accessories",
+        "https://gudangpc.com/printers-and-office",
+        "https://gudangpc.com/storage-and-memory-cards",
+        "https://gudangpc.com/wearables",
+
+        "https://gudangpc.com/brand/acer",
+        "https://gudangpc.com/brand/adata",
+        "https://gudangpc.com/brand/amd",
+        "https://gudangpc.com/brand/anker",
+        "https://gudangpc.com/brand/apple",
+        "https://gudangpc.com/brand/asus",
+        "https://gudangpc.com/brand/bardi",
+        "https://gudangpc.com/brand/dell",
+        "https://gudangpc.com/brand/epson",
+        "https://gudangpc.com/brand/gigabyte",
+        "https://gudangpc.com/brand/hp-hewlett-packard",
+        "https://gudangpc.com/brand/intel",
+        "https://gudangpc.com/brand/kingston",
+        "https://gudangpc.com/brand/lenovo",
+        "https://gudangpc.com/brand/lg",
+        "https://gudangpc.com/brand/logitech",
+        "https://gudangpc.com/brand/microsoft",
+        "https://gudangpc.com/brand/msi",
+        "https://gudangpc.com/brand/nvidia",
+        "https://gudangpc.com/brand/samsung",
+        "https://gudangpc.com/brand/sony",
+        "https://gudangpc.com/brand/tp-link",
+        "https://gudangpc.com/brand/vivo",
+        "https://gudangpc.com/brand/xiaomi"
+    )
+} | ConvertTo-Json
+
+Invoke-WebRequest -Uri "https://api.indexnow.org/indexnow" -Method Post -ContentType "application/json; charset=utf-8" -Body $body -UseBasicParsing | Select-Object StatusCode
