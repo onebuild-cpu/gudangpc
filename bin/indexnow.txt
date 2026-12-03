@@ -3,6 +3,19 @@ $body = @{
     key         = "f29be7cee6844e189535828fcd701327"
     keyLocation = "https://gudangpc.com/f29be7cee6844e189535828fcd701327.txt"
     urlList     = @(
+        "https://gudangpc.com/your-new-page"
+    )
+} | ConvertTo-Json
+
+Invoke-WebRequest -Uri "https://api.indexnow.org/indexnow" -Method Post -ContentType "application/json; charset=utf-8" -Body $body -UseBasicParsing | Select-Object StatusCode
+
+!!! DONT RUN THE WHOLE PAGE AGAIN IN POWERSHELL - BELOW IS JUST AN EXAMPLE !!!
+
+$body = @{
+    host        = "gudangpc.com"
+    key         = "f29be7cee6844e189535828fcd701327"
+    keyLocation = "https://gudangpc.com/f29be7cee6844e189535828fcd701327.txt"
+    urlList     = @(
         "https://gudangpc.com/",
         "https://gudangpc.com/categories",
         "https://gudangpc.com/brands",
