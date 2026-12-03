@@ -42,12 +42,10 @@ if (!is_array($seo)) {
     $seo = null;
 }
 
-// Load global SEO Defaults fallback if available
+// Load global SEO Defaults from the settings table
 $seoDefaults = null;
-$seoDebug = '';
 if (isset($GLOBALS['seo_defaults']) && is_array($GLOBALS['seo_defaults'])) {
     $seoDefaults = $GLOBALS['seo_defaults'];
-    $seoDebug = 'loaded from globals';
 } else {
     $layoutPdo = null;
     if (isset($pdo) && $pdo instanceof \PDO) {
@@ -56,28 +54,35 @@ if (isset($GLOBALS['seo_defaults']) && is_array($GLOBALS['seo_defaults'])) {
         $layoutPdo = $GLOBALS['pdo'];
     }
 
-    if ($layoutPdo === null) {
-        $seoDebug = 'no PDO available inside the view';
-    } else {
+    if ($layoutPdo !== null) {
         try {
-            $seoModelForLayout = new \App\Models\SeoMetaModel($layoutPdo);
-            $fetchedDefaults = $seoModelForLayout->findByMeta('default', 0);
-            if (is_array($fetchedDefaults)) {
-                $seoDefaults = $fetchedDefaults;
-                $GLOBALS['seo_defaults'] = $fetchedDefaults;
-                $seoDebug = 'loaded row id ' . (string) $fetchedDefaults['id'];
-            } else {
-                $typeStmt = $layoutPdo->query('SELECT meta_type, meta_id FROM seo_meta GROUP BY meta_type, meta_id LIMIT 20');
-                $typeRows = $typeStmt->fetchAll(\PDO::FETCH_ASSOC);
-                $typeList = [];
-                foreach ($typeRows as $typeRow) {
-                    $typeList[] = $typeRow['meta_type'] . '/' . $typeRow['meta_id'];
+            $settingsStmt = $layoutPdo->prepare(
+                'SELECT setting_key, setting_value FROM settings WHERE setting_key IN (?, ?, ?)'
+            );
+            $settingsStmt->execute(['default_custom_head', 'default_custom_body', 'default_custom_footer']);
+            $settingsRows = $settingsStmt->fetchAll(\PDO::FETCH_ASSOC);
+
+            $fetchedDefaults = [
+                'custom_head_tags' => '',
+                'custom_body' => '',
+                'custom_footer' => '',
+            ];
+            foreach ($settingsRows as $settingsRow) {
+                $settingValue = (string) $settingsRow['setting_value'];
+                if ($settingsRow['setting_key'] === 'default_custom_head') {
+                    $fetchedDefaults['custom_head_tags'] = $settingValue;
+                } elseif ($settingsRow['setting_key'] === 'default_custom_body') {
+                    $fetchedDefaults['custom_body'] = $settingValue;
+                } elseif ($settingsRow['setting_key'] === 'default_custom_footer') {
+                    $fetchedDefaults['custom_footer'] = $settingValue;
                 }
-                $seoDebug = 'no row for default/0. rows in seo_meta: ' . implode(', ', $typeList);
             }
+
+            $seoDefaults = $fetchedDefaults;
+            $GLOBALS['seo_defaults'] = $fetchedDefaults;
         } catch (\Throwable $e) {
             error_log('SEO defaults load failed: ' . $e->getMessage());
-            $seoDebug = 'error: ' . str_replace('--', '- -', $e->getMessage());
+            $seoDefaults = null;
         }
     }
 }
@@ -219,8 +224,6 @@ $GLOBALS['seo_custom_footer_rendered'] = $seoCustomFooterValue;
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <!-- layout-check: <?= htmlspecialchars(__FILE__) ?> -->
-    <!-- seo-debug: <?= htmlspecialchars($seoDebug) ?> -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($documentTitle) ?></title>
