@@ -45,9 +45,9 @@ if (!isset($metaDescription)) {
         </div>
         <div class="col-md-6 mb-3 mb-md-0">
             <div class="about-card p-4 h-100">
-                <h4 class="fw-bold mb-3">Cakupan 4 Marketplace Utama</h4>
+                <h4 class="fw-bold mb-3">Cakupan Marketplace Utama</h4>
                 <p class="text-muted small mb-0">
-                    Gudang PC mengumpulkan dan menyelaraskan data harga dari Tokopedia, Shopee, TikTok Shop, dan Lazada dalam satu tampilan yang bersih dan mudah dibandingkan. Kami mencakup seluruh marketplace utama di Indonesia untuk memberikan pilihan terluas kepada pengguna.
+                    Gudang PC mengumpulkan dan menyelaraskan data harga dari berbagai platform marketplace seperti Tokopedia, Shopee, TikTok Shop, dan Lazada dalam satu tampilan yang bersih dan mudah dibandingkan. Kami mencakup seluruh marketplace utama di Indonesia untuk memberikan pilihan terluas kepada pengguna.
                 </p>
             </div>
         </div>
