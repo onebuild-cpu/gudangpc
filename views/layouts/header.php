@@ -220,6 +220,7 @@ $GLOBALS['seo_custom_footer_rendered'] = $seoCustomFooterValue;
 <html lang="id">
 <head>
     <!-- layout-check: <?= htmlspecialchars(__FILE__) ?> -->
+    <!-- seo-debug: <?= htmlspecialchars($seoDebug) ?> -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($documentTitle) ?></title>
