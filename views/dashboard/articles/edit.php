@@ -7,12 +7,16 @@ $nonce = '';
 if (isset($GLOBALS['csp_nonce'])) {
     $nonce = $GLOBALS['csp_nonce'];
 }
+// Set a default page title only if the controller did not provide one
 if (!isset($pageTitle)) {
     $pageTitle = 'Edit Article';
 }
+
+// Set a default meta description only if the controller did not provide one
 if (!isset($metaDescription)) {
     $metaDescription = 'Edit a blog article';
 }
+
 if (!isset($error)) {
     $error = '';
 }
@@ -32,53 +36,94 @@ if (isset($old['excerpt'])) {
     $excerptValue = $old['excerpt'];
 }
 
+$contentValue = '';
+if (isset($old['content'])) {
+    $contentValue = $old['content'];
+}
+
 $statusValue = 'draft';
 if (isset($old['status'])) {
     $statusValue = $old['status'];
 }
-$logoValue = '';
-if (isset($article['thumbnail'])) {
-    $logoValue = (string) $article['thumbnail'];
-}
-$logoPreviewAlt = '';
-if (isset($article['title'])) {
-    $logoPreviewAlt = (string) $article['title'];
-}
+
 $seoTitleValue = '';
 if (isset($old['seo_title'])) {
     $seoTitleValue = $old['seo_title'];
 }
+
 $seoDescriptionValue = '';
 if (isset($old['seo_description'])) {
     $seoDescriptionValue = $old['seo_description'];
 }
+
 $canonicalUrlValue = '';
 if (isset($old['canonical_url'])) {
     $canonicalUrlValue = $old['canonical_url'];
 }
 
-$robotsIndexFollowSelected = '';
+$robotsTagValue = 'index, follow';
+if (isset($old['robots_tag']) && $old['robots_tag'] !== '') {
+    $robotsTagValue = $old['robots_tag'];
+}
+
+$ogDescriptionValue = '';
+if (isset($old['og_description'])) {
+    $ogDescriptionValue = $old['og_description'];
+}
+
+$twitterDescriptionValue = '';
+if (isset($old['twitter_description'])) {
+    $twitterDescriptionValue = $old['twitter_description'];
+}
+
+$schemaMarkupValue = '';
+if (isset($old['schema_markup'])) {
+    $schemaMarkupValue = $old['schema_markup'];
+}
+
+$customHeadTagsValue = '';
+if (isset($old['custom_head_tags'])) {
+    $customHeadTagsValue = $old['custom_head_tags'];
+}
+
+$customBodyValue = '';
+if (isset($old['custom_body'])) {
+    $customBodyValue = $old['custom_body'];
+}
+
+$customFooterValue = '';
+if (isset($old['custom_footer'])) {
+    $customFooterValue = $old['custom_footer'];
+}
+
+$thumbnailValue = '';
+if (isset($article['thumbnail'])) {
+    $thumbnailValue = (string) $article['thumbnail'];
+}
+
+$thumbnailPreviewAlt = '';
+if (isset($article['title'])) {
+    $thumbnailPreviewAlt = (string) $article['title'];
+}
+
+$statusDraftSelected = '';
 $statusPublishedSelected = '';
 if ($statusValue === 'published') {
     $statusPublishedSelected = 'selected';
 } else {
     $statusDraftSelected = 'selected';
 }
+
 $robotsIndexFollowSelected = '';
 $robotsNoindexFollowSelected = '';
 $robotsIndexNofollowSelected = '';
 $robotsNoindexNofollowSelected = '';
-if (isset($old['robots_tag']) && $old['robots_tag'] !== '') {
-    $robotsTagValue = $old['robots_tag'];
-    if ($robotsTagValue === 'noindex, follow') {
-        $robotsNoindexFollowSelected = 'selected';
-    } elseif ($robotsTagValue === 'index, nofollow') {
-        $robotsIndexNofollowSelected = 'selected';
-    } elseif ($robotsTagValue === 'noindex, nofollow') {
-        $robotsNoindexNofollowSelected = 'selected';
-    } else {
-        $robotsIndexFollowSelected = 'selected';
-    }
+if ($robotsTagValue === 'noindex, follow') {
+    $robotsNoindexFollowSelected = 'selected';
+} elseif ($robotsTagValue === 'index, nofollow') {
+    $robotsIndexNofollowSelected = 'selected';
+} elseif ($robotsTagValue === 'noindex, nofollow') {
+    $robotsNoindexNofollowSelected = 'selected';
 } else {
     $robotsIndexFollowSelected = 'selected';
 }
@@ -143,14 +188,14 @@ if (isset($old['robots_tag']) && $old['robots_tag'] !== '') {
 
                                 <div class="mb-3">
                                     <label for="content" class="form-label">Content</label>
-                                    <textarea class="form-control summernote" id="content" name="content" rows="10"></textarea>
+                                    <textarea class="form-control summernote" id="content" name="content" rows="10"><?= htmlspecialchars((string) $contentValue) ?></textarea>
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="thumbnail" class="form-label">Thumbnail Upload</label>
-                                    <?php if ($logoValue !== ''): ?>
+                                    <?php if ($thumbnailValue !== ''): ?>
                                         <div class="mb-2">
-                                            <img src="<?= $base . htmlspecialchars((string) $logoValue) ?>" alt="<?= htmlspecialchars((string) $logoPreviewAlt) ?>" class="img-thumbnail" width="100" height="100">
+                                            <img src="<?= $base . htmlspecialchars((string) $thumbnailValue) ?>" alt="<?= htmlspecialchars((string) $thumbnailPreviewAlt) ?>" class="img-thumbnail" width="100" height="100">
                                         </div>
                                     <?php endif; ?>
                                     <input type="file" class="form-control" id="thumbnail" name="thumbnail" accept="image/jpeg,image/png,image/gif,image/webp">

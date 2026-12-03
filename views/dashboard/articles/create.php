@@ -7,12 +7,16 @@ $nonce = '';
 if (isset($GLOBALS['csp_nonce'])) {
     $nonce = $GLOBALS['csp_nonce'];
 }
+// Set a default page title only if the controller did not provide one
 if (!isset($pageTitle)) {
     $pageTitle = 'Create Article';
 }
+
+// Set a default meta description only if the controller did not provide one
 if (!isset($metaDescription)) {
     $metaDescription = 'Create a new blog article';
 }
+
 if (!isset($error)) {
     $error = '';
 }
@@ -32,9 +36,86 @@ if (isset($old['excerpt'])) {
     $excerptValue = $old['excerpt'];
 }
 
+$contentValue = '';
+if (isset($old['content'])) {
+    $contentValue = $old['content'];
+}
+
 $statusValue = 'draft';
 if (isset($old['status'])) {
     $statusValue = $old['status'];
+}
+
+$seoTitleValue = '';
+if (isset($old['seo_title'])) {
+    $seoTitleValue = $old['seo_title'];
+}
+
+$seoDescriptionValue = '';
+if (isset($old['seo_description'])) {
+    $seoDescriptionValue = $old['seo_description'];
+}
+
+$canonicalUrlValue = '';
+if (isset($old['canonical_url'])) {
+    $canonicalUrlValue = $old['canonical_url'];
+}
+
+$robotsTagValue = 'index, follow';
+if (isset($old['robots_tag']) && $old['robots_tag'] !== '') {
+    $robotsTagValue = $old['robots_tag'];
+}
+
+$ogDescriptionValue = '';
+if (isset($old['og_description'])) {
+    $ogDescriptionValue = $old['og_description'];
+}
+
+$twitterDescriptionValue = '';
+if (isset($old['twitter_description'])) {
+    $twitterDescriptionValue = $old['twitter_description'];
+}
+
+$schemaMarkupValue = '';
+if (isset($old['schema_markup'])) {
+    $schemaMarkupValue = $old['schema_markup'];
+}
+
+$customHeadTagsValue = '';
+if (isset($old['custom_head_tags'])) {
+    $customHeadTagsValue = $old['custom_head_tags'];
+}
+
+$customBodyValue = '';
+if (isset($old['custom_body'])) {
+    $customBodyValue = $old['custom_body'];
+}
+
+$customFooterValue = '';
+if (isset($old['custom_footer'])) {
+    $customFooterValue = $old['custom_footer'];
+}
+
+$statusDraftSelected = 'selected';
+$statusPublishedSelected = '';
+if ($statusValue === 'published') {
+    $statusDraftSelected = '';
+    $statusPublishedSelected = 'selected';
+}
+
+$robotsIndexFollowSelected = 'selected';
+$robotsNoindexFollowSelected = '';
+$robotsIndexNofollowSelected = '';
+$robotsNoindexNofollowSelected = '';
+if ($robotsTagValue === 'noindex, follow') {
+    $robotsIndexFollowSelected = '';
+    $robotsNoindexFollowSelected = 'selected';
+} elseif ($robotsTagValue === 'index, nofollow') {
+    $robotsIndexFollowSelected = '';
+    $robotsIndexNofollowSelected = 'selected';
+} elseif ($robotsTagValue === 'noindex, nofollow') {
+    $robotsIndexFollowSelected = '';
+    $robotsNoindexNofollowSelected = 'selected';
 }
 ?>
 <?php require_once __DIR__ . '/../../layouts/header.php'; ?>
@@ -97,7 +178,7 @@ if (isset($old['status'])) {
 
                                 <div class="mb-3">
                                     <label for="content" class="form-label">Content</label>
-                                    <textarea class="form-control summernote" id="content" name="content" rows="10"></textarea>
+                                    <textarea class="form-control summernote" id="content" name="content" rows="10"><?= htmlspecialchars((string) $contentValue) ?></textarea>
                                 </div>
 
                                 <div class="mb-3">
@@ -105,18 +186,9 @@ if (isset($old['status'])) {
                                     <input type="file" class="form-control" id="thumbnail" name="thumbnail" accept="image/jpeg,image/png,image/gif,image/webp">
                                 </div>
 
-<div class="mb-3">
+                                <div class="mb-3">
                                     <label for="status" class="form-label">Status</label>
                                     <select class="form-select" id="status" name="status">
-                                        <?php
-                                        $statusDraftSelected = '';
-                                        $statusPublishedSelected = '';
-                                        if ($statusValue === 'draft') {
-                                            $statusDraftSelected = 'selected';
-                                        } elseif ($statusValue === 'published') {
-                                            $statusPublishedSelected = 'selected';
-                                        }
-                                        ?>
                                         <option value="draft" <?= $statusDraftSelected ?>>Draft</option>
                                         <option value="published" <?= $statusPublishedSelected ?>>Published</option>
                                     </select>
@@ -126,52 +198,22 @@ if (isset($old['status'])) {
                             <div class="tab-pane fade pt-3" id="seo" role="tabpanel" aria-labelledby="seo-tab">
                                 <div class="mb-3">
                                     <label for="seo_title" class="form-label">SEO Title (Browser Title)</label>
-                                    $seoTitleValue = '';
-if (isset($old['seo_title'])) {
-    $seoTitleValue = $old['seo_title'];
-}
-<input type="text" class="form-control" id="seo_title" name="seo_title" value="<?= htmlspecialchars((string) $seoTitleValue) ?>" maxlength="255">
+                                    <input type="text" class="form-control" id="seo_title" name="seo_title" value="<?= htmlspecialchars((string) $seoTitleValue) ?>" maxlength="255">
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="seo_description" class="form-label">Meta Description (Shown in Google search)</label>
-                                    $seoDescriptionValue = '';
-if (isset($old['seo_description'])) {
-    $seoDescriptionValue = $old['seo_description'];
-}
-<textarea class="form-control" id="seo_description" name="seo_description" rows="4"><?= htmlspecialchars((string) $seoDescriptionValue) ?></textarea>
+                                    <textarea class="form-control" id="seo_description" name="seo_description" rows="4"><?= htmlspecialchars((string) $seoDescriptionValue) ?></textarea>
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="canonical_url" class="form-label">Canonical URL</label>
-                                    $canonicalUrlValue = '';
-if (isset($old['canonical_url'])) {
-    $canonicalUrlValue = $old['canonical_url'];
-}
-<input type="url" class="form-control" id="canonical_url" name="canonical_url" value="<?= htmlspecialchars((string) $canonicalUrlValue) ?>" maxlength="255" placeholder="Leave empty to use the page's own URL. Only enter a full URL (https://...) to override.">
+                                    <input type="url" class="form-control" id="canonical_url" name="canonical_url" value="<?= htmlspecialchars((string) $canonicalUrlValue) ?>" maxlength="255" placeholder="Leave empty to use the page's own URL. Only enter a full URL (https://...) to override.">
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="robots_tag" class="form-label">Robots Tag</label>
-                                    $robotsTagValue = 'index, follow';
-if (isset($old['robots_tag']) && $old['robots_tag'] !== '') {
-    $robotsTagValue = $old['robots_tag'];
-}
-$robotsIndexFollowSelected = '';
-$robotsNoindexFollowSelected = '';
-$robotsIndexNofollowSelected = '';
-$robotsNoindexNofollowSelected = '';
-if ($robotsTagValue === 'noindex, follow') {
-    $robotsNoindexFollowSelected = 'selected';
-} elseif ($robotsTagValue === 'index, nofollow') {
-    $robotsIndexNofollowSelected = 'selected';
-} elseif ($robotsTagValue === 'noindex, nofollow') {
-    $robotsNoindexNofollowSelected = 'selected';
-} else {
-    $robotsIndexFollowSelected = 'selected';
-}
-?>
-<select class="form-select" id="robots_tag" name="robots_tag">
+                                    <select class="form-select" id="robots_tag" name="robots_tag">
                                         <option value="index, follow" <?= $robotsIndexFollowSelected ?>>index, follow</option>
                                         <option value="noindex, follow" <?= $robotsNoindexFollowSelected ?>>noindex, follow</option>
                                         <option value="index, nofollow" <?= $robotsIndexNofollowSelected ?>>index, nofollow</option>
@@ -181,58 +223,34 @@ if ($robotsTagValue === 'noindex, follow') {
 
                                 <div class="mb-3">
                                     <label for="og_description" class="form-label">OG Description</label>
-                                    $ogDescriptionValue = '';
-if (isset($old['og_description'])) {
-    $ogDescriptionValue = $old['og_description'];
-}
-<textarea class="form-control" id="og_description" name="og_description" rows="3"><?= htmlspecialchars((string) $ogDescriptionValue) ?></textarea>
+                                    <textarea class="form-control" id="og_description" name="og_description" rows="3"><?= htmlspecialchars((string) $ogDescriptionValue) ?></textarea>
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="twitter_description" class="form-label">Twitter Description</label>
-                                    $twitterDescriptionValue = '';
-if (isset($old['twitter_description'])) {
-    $twitterDescriptionValue = $old['twitter_description'];
-}
-<textarea class="form-control" id="twitter_description" name="twitter_description" rows="3"><?= htmlspecialchars((string) $twitterDescriptionValue) ?></textarea>
+                                    <textarea class="form-control" id="twitter_description" name="twitter_description" rows="3"><?= htmlspecialchars((string) $twitterDescriptionValue) ?></textarea>
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="schema_markup" class="form-label">Schema Markup</label>
-                                    $schemaMarkupValue = '';
-if (isset($old['schema_markup'])) {
-    $schemaMarkupValue = $old['schema_markup'];
-}
-<textarea class="form-control" id="schema_markup" name="schema_markup" rows="6" placeholder="Paste JSON-LD here"><?= htmlspecialchars((string) $schemaMarkupValue) ?></textarea>
+                                    <textarea class="form-control" id="schema_markup" name="schema_markup" rows="6" placeholder="Paste JSON-LD here"><?= htmlspecialchars((string) $schemaMarkupValue) ?></textarea>
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="custom_head_tags" class="form-label">Custom Head Tags (Advanced)</label>
-                                    $customHeadTagsValue = '';
-if (isset($old['custom_head_tags'])) {
-    $customHeadTagsValue = $old['custom_head_tags'];
-}
-<textarea class="form-control" id="custom_head_tags" name="custom_head_tags" rows="4"><?= htmlspecialchars((string) $customHeadTagsValue) ?></textarea>
+                                    <textarea class="form-control" id="custom_head_tags" name="custom_head_tags" rows="4"><?= htmlspecialchars((string) $customHeadTagsValue) ?></textarea>
                                     <div class="form-text">Paste custom tracking codes (GTM, GA, hreflang) here. They will be injected into the &lt;head&gt; of this specific article page.</div>
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="custom_body" class="form-label">Custom Body Tags (Advanced)</label>
-                                    $customBodyValue = '';
-if (isset($old['custom_body'])) {
-    $customBodyValue = $old['custom_body'];
-}
-<textarea class="form-control" id="custom_body" name="custom_body" rows="4"><?= htmlspecialchars((string) $customBodyValue) ?></textarea>
+                                    <textarea class="form-control" id="custom_body" name="custom_body" rows="4"><?= htmlspecialchars((string) $customBodyValue) ?></textarea>
                                     <div class="form-text">Paste custom tags (for example GTM noscript) here. They will be injected at the start of the &lt;body&gt; of this specific article page.</div>
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="custom_footer" class="form-label">Custom Footer Tags (Advanced)</label>
-                                    $customFooterValue = '';
-if (isset($old['custom_footer'])) {
-    $customFooterValue = $old['custom_footer'];
-}
-<textarea class="form-control" id="custom_footer" name="custom_footer" rows="4"><?= htmlspecialchars((string) $customFooterValue) ?></textarea>
+                                    <textarea class="form-control" id="custom_footer" name="custom_footer" rows="4"><?= htmlspecialchars((string) $customFooterValue) ?></textarea>
                                     <div class="form-text">Paste custom tags here. They will be injected before the closing &lt;/body&gt; of this specific article page.</div>
                                 </div>
                             </div>
