@@ -71,7 +71,9 @@ if ($brandDescriptionHtml === '' && isset($fallbackDescription)) {
 
             <?php if ($brandHeroImage !== ''): ?>
                 <div class="col-md-4 text-center text-md-end">
-                    <img src="<?= $base . htmlspecialchars((string) $brandHeroImage) ?>" alt="<?= htmlspecialchars((string) $brandHeroAlt) ?>" class="img-fluid rounded shadow-sm moved-thumb-lg">
+                    <div class="sticky-detail-media">
+                        <img src="<?= $base . htmlspecialchars((string) $brandHeroImage) ?>" alt="<?= htmlspecialchars((string) $brandHeroAlt) ?>" class="img-fluid rounded shadow-sm moved-thumb-lg">
+                    </div>
                 </div>
             <?php endif; ?>
         </div>

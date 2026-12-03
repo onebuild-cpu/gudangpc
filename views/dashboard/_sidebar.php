@@ -105,18 +105,7 @@ if (!isset($currentPage)) {
             <a class="nav-link <?= $productsActive ?>" href="<?= $base ?>/dashboard/products">
                 <i class="bi bi-box"></i> Products
             </a>
-            <li class="nav-item">
-            <?php
-            $articlesActive = '';
-            if ($currentPage === 'articles') {
-                $articlesActive = 'active';
-            }
-            ?>
-            <a class="nav-link <?= $articlesActive ?>" href="<?= $base ?>/dashboard/articles">
-                <i class="bi bi-file-earmark-text"></i> Articles
-            </a>
-            </li>
-            <li class="nav-item">
+        </li>
             <li class="nav-item">
             <?php
             $productImportActive = '';
@@ -128,6 +117,17 @@ if (!isset($currentPage)) {
                 <i class="bi bi-upload"></i> Import Products
             </a>
         </li>
+            <li class="nav-item">
+            <?php
+            $articlesActive = '';
+            if ($currentPage === 'articles') {
+                $articlesActive = 'active';
+            }
+            ?>
+            <a class="nav-link <?= $articlesActive ?>" href="<?= $base ?>/dashboard/articles">
+                <i class="bi bi-file-earmark-text"></i> Articles
+            </a>
+            </li>
             <?php
             $searchActive = '';
             if ($currentPage === 'search') {

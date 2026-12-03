@@ -28,9 +28,9 @@ if (!isset($pageTitle)) {
         <div class="col-md-8">
             <!-- Featured image -->
             <?php if ($article['thumbnail']): ?>
-            <img src="<?= $base . $article['thumbnail'] ?>" class="img-fluid mb-4 rounded" alt="<?= htmlspecialchars($article['title']) ?>" style="height: 400px; object-fit: cover;">
+            <img src="<?= $base . $article['thumbnail'] ?>" class="img-fluid mb-4 rounded article-featured-image" alt="<?= htmlspecialchars($article['title']) ?>">
             <?php else: ?>
-            <div class="mb-4 p-4 rounded" style="background: #f8f9fa; height: 400px; display: flex; align-items: center; justify-content: center; color: #666;">
+            <div class="mb-4 p-4 rounded article-featured-placeholder">
                 Gambar tidak tersedia
             </div>
             <?php endif; ?>
@@ -39,7 +39,7 @@ if (!isset($pageTitle)) {
                 <header>
                     <h1 class="fw-bold mb-3"><?= htmlspecialchars($article['title']) ?></h1>
                     <p class="text-muted small">
-                        <?= date_idn($article['created_at']) ?> • Gudang PC
+                        <?= date('d M Y', strtotime((string) $article['created_at'])) ?> • Gudang PC
                     </p>
                 </header>
 
@@ -55,7 +55,7 @@ if (!isset($pageTitle)) {
                 <div class="card-body">
                     <h5 class="card-title">Detail Artikel</h5>
                     <p class="text-muted small">
-                        <?= date_idn($article['created_at']) ?>
+                        <?= date('d M Y', strtotime((string) $article['created_at'])) ?>
                         <?php if ($article['status'] === 'published'): ?>
                             Terbit
                         <?php else: ?>
@@ -65,10 +65,22 @@ if (!isset($pageTitle)) {
                     <hr>
                     <p class="text-muted small">
                         <?php
-                        $seoTitle = $article['seo_title'];
-                        $metaDesc = $article['meta_description'];
-                        $canonical = $article['canonical_url'];
-                        $robots = $article['robots_tag'];
+                        $seoTitle = '';
+                        if (isset($seo['seo_title'])) {
+                            $seoTitle = (string) $seo['seo_title'];
+                        }
+                        $metaDesc = '';
+                        if (isset($seo['seo_description'])) {
+                            $metaDesc = (string) $seo['seo_description'];
+                        }
+                        $canonical = '';
+                        if (isset($seo['canonical_url'])) {
+                            $canonical = (string) $seo['canonical_url'];
+                        }
+                        $robots = '';
+                        if (isset($seo['robots_tag'])) {
+                            $robots = (string) $seo['robots_tag'];
+                        }
                         ?>
                         <strong>SEO Title:</strong> <?= htmlspecialchars($seoTitle) ?><br>
                         <strong>Meta Description:</strong> <?= htmlspecialchars($metaDesc) ?><br>
@@ -96,13 +108,5 @@ if (!isset($pageTitle)) {
         </div>
     </div>
 </div>
-
-<!-- JSON-LD Schema Markup di <head> -->
-<script type="application/ld+json" nonce="<?= $nonce ?>">
-<?= $schema ?>
-</script>
-
-<!-- Meta Tags di <head> -->
-<!-- Akan di-render oleh header.php menggunakan variabel dari controller -->
 
 <?php require_once __DIR__ . '/../../layouts/footer.php'; ?>

@@ -529,3 +529,13 @@ html, body {
 .moved-thumb-sm { max-height: 80px; object-fit: contain; }
 .moved-thumb-lg { max-height: 180px; object-fit: contain; }
 .moved-lead-lg { font-size: 1.1rem; }
+
+/* Keeps detail-page media pinned while long descriptions scroll */
+.sticky-detail-media { position: sticky; top: 90px; }
+
+/* Article detail featured media */
+.article-featured-image { height: 400px; object-fit: cover; }
+.article-featured-placeholder { background: #f8f9fa; height: 400px; display: flex; align-items: center; justify-content: center; color: #666; }
+
+/* Article list card thumbnail */
+.article-card-thumb { height: 200px; object-fit: cover; }

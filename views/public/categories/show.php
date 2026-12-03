@@ -61,7 +61,9 @@ if (isset($category['description'])) {
 
             <?php if ($categoryImagePath !== ''): ?>
                 <div class="col-md-4 text-center text-md-end">
-                    <img src="<?= $base . htmlspecialchars((string) $categoryImagePath) ?>" alt="<?= htmlspecialchars((string) $category['name']) ?>" class="img-fluid rounded shadow-sm moved-thumb-lg">
+                    <div class="sticky-detail-media">
+                        <img src="<?= $base . htmlspecialchars((string) $categoryImagePath) ?>" alt="<?= htmlspecialchars((string) $category['name']) ?>" class="img-fluid rounded shadow-sm moved-thumb-lg">
+                    </div>
                 </div>
             <?php endif; ?>
         </div>

@@ -477,23 +477,25 @@ if ($inWishlistValue) {
         </div>
 
         <div class="col-lg-4">
-            <div class="card price-box">
-                <div class="card-body">
-                    <?php if ($offerCount > 0): ?>
-                        <h2 class="h4 fw-bold mb-1">Mulai Rp <?= number_format($lowestPrice, 0, ',', '.') ?></h2>
-                        <p class="small text-muted mb-1"><?= $offerCount ?> penjual</p>
-                        <p class="small text-muted">Diperbarui <?= htmlspecialchars($updatedText) ?></p>
-                        <a class="btn btn-danger w-100 mb-3" href="<?= htmlspecialchars($buyUrl) ?>" target="_blank" rel="sponsored nofollow noopener">Beli</a>
-                    <?php else: ?>
-                        <p class="text-muted">Saat ini tidak ada penawaran aktif.</p>
-                    <?php endif; ?>
+            <div class="sticky-detail-media">
+                <div class="card price-box">
+                    <div class="card-body">
+                        <?php if ($offerCount > 0): ?>
+                            <h2 class="h4 fw-bold mb-1">Mulai Rp <?= number_format($lowestPrice, 0, ',', '.') ?></h2>
+                            <p class="small text-muted mb-1"><?= $offerCount ?> penjual</p>
+                            <p class="small text-muted">Diperbarui <?= htmlspecialchars($updatedText) ?></p>
+                            <a class="btn btn-danger w-100 mb-3" href="<?= htmlspecialchars($buyUrl) ?>" target="_blank" rel="sponsored nofollow noopener">Beli</a>
+                        <?php else: ?>
+                            <p class="text-muted">Saat ini tidak ada penawaran aktif.</p>
+                        <?php endif; ?>
 
-                    <form method="POST" action="<?= htmlspecialchars($wishlistUrl) ?>" class="m-0">
-                        <?= \App\Core\CsrfProtection::getHiddenInput() ?>
-                        <button type="submit" class="btn btn-outline-primary w-100"><?= htmlspecialchars($wishlistLabel) ?></button>
-                    </form>
+                        <form method="POST" action="<?= htmlspecialchars($wishlistUrl) ?>" class="m-0">
+                            <?= \App\Core\CsrfProtection::getHiddenInput() ?>
+                            <button type="submit" class="btn btn-outline-primary w-100"><?= htmlspecialchars($wishlistLabel) ?></button>
+                        </form>
 
-                    <p class="disclosure-text mt-3 mb-0"><?= htmlspecialchars($disclosureText) ?></p>
+                        <p class="disclosure-text mt-3 mb-0"><?= htmlspecialchars($disclosureText) ?></p>
+                    </div>
                 </div>
             </div>
         </div>

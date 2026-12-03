@@ -38,13 +38,13 @@ if (!isset($pageTitle)) {
                 <div class="card h-100 shadow-sm">
                     <!-- Thumbnail -->
                     <?php if ($article['thumbnail']): ?>
-                    <img src="<?= $base . $article['thumbnail'] ?>" class="card-img-top" alt="<?= htmlspecialchars($article['title']) ?>" style="height: 200px; object-fit: cover;">
+                    <img src="<?= $base . $article['thumbnail'] ?>" class="card-img-top article-card-thumb" alt="<?= htmlspecialchars($article['title']) ?>">
                     <?php else: ?>
-                    <img src="<?= $base ?>/assets/img/no-image.webp" class="card-img-top" alt="No image" style="height: 200px; background: #eee; display: flex; align-items: center; justify-content: center; color: #666;">
+                    <img src="<?= $base ?>/assets/img/no-image.webp" class="card-img-top article-card-thumb" alt="No image">
                     <?php endif; ?>
 
                     <div class="card-body">
-                        <small class="text-muted"><?= date_idn($article['created_at']) ?></small>
+                        <small class="text-muted"><?= date('d M Y', strtotime((string) $article['created_at'])) ?></small>
                         <h5 class="card-title"><?= htmlspecialchars($titleTruncated) ?></h5>
                         <p class="card-text small text-muted line-clamp-3">
                             <?= htmlspecialchars($excerptTruncated) ?>
@@ -53,8 +53,8 @@ if (!isset($pageTitle)) {
                     </div>
                 </div>
             </div>
-            <?php endforeach; ?>
-            <?php endif; ?>
+        <?php endforeach; ?>
+    </div>
 </div>
 
 <?php require_once __DIR__ . '/../../layouts/footer.php'; ?>

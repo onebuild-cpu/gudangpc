@@ -96,6 +96,8 @@ $router->addRoute('brands', 'PublicBrandController', 'index');
 $router->addRoute('locations', 'PublicLocationController', 'index');
 $router->addRoute('brand/([a-z0-9-]+)', 'PublicBrandController', 'show');
 $router->addRoute('seller/([a-z0-9-]+)', 'PublicVendorController', 'show');
+$router->addRoute('artikel', 'PublicArticleController', 'index');
+$router->addRoute('artikel/([a-z0-9-]+)', 'PublicArticleController', 'show');
 $router->addRoute('go/(\d+)', 'PublicProductController', 'go');
 $router->addRoute('sitemap\.xml', 'SitemapController', 'index');
 
@@ -224,10 +226,6 @@ $router->addRoute('dashboard/products/(\d+)/offer/(\d+)/delete', 'AdminProductCo
 // Settings module (admin, root)
 $router->addRoute('dashboard/settings', 'AdminSettingController', 'index');
 $router->addRoute('dashboard/settings/update', 'AdminSettingController', 'update');
-
-// Public article routes
-$router->addRoute('artikel', 'PublicArticleController', 'index');
-$router->addRoute('artikel/([a-z0-9-]+)', 'PublicArticleController', 'show');
 
 // Clean public catalog routes (wildcards must stay last)
 $router->addRoute('([a-z0-9-]+)', 'PublicCategoryController', 'show');

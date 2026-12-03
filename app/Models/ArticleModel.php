@@ -14,7 +14,11 @@ class ArticleModel extends Model
      */
     public function findAll(string $order = 'created_at DESC'): array
     {
-        $stmt = $this->pdo->prepare("SELECT id, title, slug, excerpt, content, thumbnail, status, created_at, updated_at FROM {$this->table} {$order}");
+        if (!preg_match('/^[a-zA-Z0-9_]+ (ASC|DESC)$/i', $order)) {
+            $order = 'created_at DESC';
+        }
+
+        $stmt = $this->pdo->prepare("SELECT id, title, slug, excerpt, content, thumbnail, status, meta_title, meta_description, created_at, updated_at FROM {$this->table} ORDER BY {$order}");
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -24,7 +28,7 @@ class ArticleModel extends Model
      */
     public function findById(int $id): ?array
     {
-        $stmt = $this->pdo->prepare("SELECT id, title, slug, excerpt, content, thumbnail, status, created_at, updated_at FROM {$this->table} WHERE id = ?");
+        $stmt = $this->pdo->prepare("SELECT id, title, slug, excerpt, content, thumbnail, status, meta_title, meta_description, created_at, updated_at FROM {$this->table} WHERE id = ?");
         $stmt->execute([$id]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
         if ($row) {
@@ -38,13 +42,30 @@ class ArticleModel extends Model
      */
     public function findBySlug(string $slug): ?array
     {
-        $stmt = $this->pdo->prepare("SELECT id, title, slug, excerpt, content, thumbnail, status, created_at, updated_at FROM {$this->table} WHERE slug = ?");
+        $stmt = $this->pdo->prepare("SELECT id, title, slug, excerpt, content, thumbnail, status, meta_title, meta_description, created_at, updated_at FROM {$this->table} WHERE slug = ?");
         $stmt->execute([$slug]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
         if ($row) {
             return $row;
         }
         return null;
+    }
+
+    /**
+     * Check whether a slug is already used by another article.
+     */
+    public function slugExists(string $slug, int $ignoreId = 0): bool
+    {
+        $article = $this->queryOne(
+            "SELECT id FROM {$this->table} WHERE slug = ? AND id != ?",
+            [$slug, $ignoreId]
+        );
+
+        if ($article) {
+            return true;
+        }
+
+        return false;
     }
 
     /**
@@ -81,7 +102,7 @@ class ArticleModel extends Model
         if (isset($data['thumbnail'])) {
             $thumbnail = $data['thumbnail'];
         }
-        $stmt->execute([
+        return $stmt->execute([
             $data['title'],
             $data['slug'],
             $data['excerpt'],
@@ -90,7 +111,6 @@ class ArticleModel extends Model
             $data['status'],
             $id,
         ]);
-        return $stmt->execute([$id]);
     }
 
     /**

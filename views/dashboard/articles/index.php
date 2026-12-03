@@ -75,7 +75,7 @@ if (!isset($pageTitle)) {
                     </td>
                     <td>
                     <?php 
-                    $createdAt = date_idn($article['created_at']); 
+                    $createdAt = date('d M Y', strtotime((string) $article['created_at'])); 
                     if ($createdAt) {
                         echo $createdAt;
                     } else {

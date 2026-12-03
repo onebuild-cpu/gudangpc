@@ -7,6 +7,8 @@ use App\Core\CsrfProtection;
 use App\Core\Validator;
 use App\Models\ArticleModel;
 use App\Models\SeoMetaModel;
+use App\Models\SettingModel;
+use Exception;
 
 /**
  * Manages blog articles for admins and root users.
@@ -15,6 +17,7 @@ class AdminBlogController extends Controller
 {
     private ArticleModel $articleModel;
     private SeoMetaModel $seoMetaModel;
+    private SettingModel $settingModel;
 
     /**
      * Inject the database connection and build the article and SEO models.
@@ -24,6 +27,7 @@ class AdminBlogController extends Controller
         parent::__construct($pdo);
         $this->articleModel = new ArticleModel($pdo);
         $this->seoMetaModel = new SeoMetaModel($pdo);
+        $this->settingModel = new SettingModel($pdo);
     }
 
     /**
@@ -74,19 +78,34 @@ class AdminBlogController extends Controller
 
         CsrfProtection::requireValidToken();
 
-        $data = $this->collectInput(0);
-        $data['created_by'] = (int) $_SESSION['user_id'];
-
-        $seoData = $this->collectSeoInput($data['slug']);
-
+        $newFile = '';
         try {
+            $data = $this->collectInput(0);
+            $data['created_by'] = (int) $_SESSION['user_id'];
+
+            $seoData = $this->collectSeoInput($data['slug']);
+
+            if (isset($_FILES['thumbnail']) && $_FILES['thumbnail']['error'] === UPLOAD_ERR_OK) {
+                $newFile = $this->handleThumbnailUpload($_FILES['thumbnail']);
+                $data['thumbnail'] = $newFile;
+            }
+
             $newId = $this->articleModel->insert($data);
             $this->seoMetaModel->saveMeta('article', $newId, $seoData);
             $_SESSION['success'] = 'Article created successfully.';
             $this->redirect('/dashboard/articles');
         } catch (Exception $e) {
-            $_SESSION['error'] = 'Failed to create article: ' . $e->getMessage();
-            $this->redirect('/dashboard/articles/create');
+            if ($newFile !== '') {
+                $this->deleteThumbnailFile($newFile);
+            }
+            $this->view('dashboard/articles/create', [
+                'pageTitle' => 'Create Article',
+                'metaDescription' => 'Create a new blog article',
+                'currentPage' => 'articles',
+                'loadSummernote' => true,
+                'error' => $e->getMessage(),
+                'old' => $this->collectOldInput($this->emptyFormData()),
+            ]);
         }
     }
 
@@ -134,26 +153,45 @@ class AdminBlogController extends Controller
         CsrfProtection::requireValidToken();
 
         $id = (int) $id;
-        $data = $this->collectInput($id);
-        $data['updated_by'] = (int) $_SESSION['user_id'];
+        $article = $this->articleModel->findById($id);
 
-        $seoData = $this->collectSeoInput($data['slug']);
+        if (!$article) {
+            $_SESSION['error'] = 'Article not found.';
+            $this->redirect('/dashboard/articles');
+            return;
+        }
 
+        $newFile = '';
         try {
+            $data = $this->collectInput($id);
+            $data['updated_by'] = (int) $_SESSION['user_id'];
+
+            $seoData = $this->collectSeoInput($data['slug']);
+
+            if (isset($_FILES['thumbnail']) && $_FILES['thumbnail']['error'] === UPLOAD_ERR_OK) {
+                $newFile = $this->handleThumbnailUpload($_FILES['thumbnail']);
+                $data['thumbnail'] = $newFile;
+            } else {
+                $data['thumbnail'] = '';
+                if (isset($article['thumbnail'])) {
+                    $data['thumbnail'] = (string) $article['thumbnail'];
+                }
+            }
+
             $this->articleModel->update($id, $data);
             if ($newFile !== '') {
-                $oldLogo = '';
+                $oldThumbnail = '';
                 if (isset($article['thumbnail'])) {
-                    $oldLogo = (string) $article['thumbnail'];
+                    $oldThumbnail = (string) $article['thumbnail'];
                 }
-                $this->deleteLogoFile($oldLogo);
+                $this->deleteThumbnailFile($oldThumbnail);
             }
             $this->seoMetaModel->saveMeta('article', $id, $seoData);
             $_SESSION['success'] = 'Article updated successfully.';
             $this->redirect('/dashboard/articles');
         } catch (Exception $e) {
             if ($newFile !== '') {
-                $this->deleteLogoFile($newFile);
+                $this->deleteThumbnailFile($newFile);
             }
             $seo = $this->seoMetaModel->findByMeta('article', $id);
             $this->view('dashboard/articles/edit', [
@@ -191,6 +229,11 @@ class AdminBlogController extends Controller
             return;
         }
 
+        $oldThumbnail = '';
+        if (isset($article['thumbnail'])) {
+            $oldThumbnail = (string) $article['thumbnail'];
+        }
+
         try {
             $this->articleModel->delete($id);
         } catch (Exception $e) {
@@ -211,7 +254,7 @@ class AdminBlogController extends Controller
             $_SESSION['warning'] = 'Record deleted, but its SEO meta could not be removed.';
         }
 
-        $this->deleteLogoFile($oldLogo);
+        $this->deleteThumbnailFile($oldThumbnail);
         $this->redirect('/dashboard/articles');
     }
 
@@ -417,6 +460,10 @@ class AdminBlogController extends Controller
      */
     private function formDataForArticle(array $article, $seo): array
     {
+        if (!is_array($seo)) {
+            $seo = [];
+        }
+
         $title = $article['title'];
         if (!isset($title)) {
             $title = '';
@@ -524,6 +571,16 @@ class AdminBlogController extends Controller
             'content' => '',
             'thumbnail' => '',
             'status' => 'draft',
+            'seo_title' => '',
+            'seo_description' => '',
+            'canonical_url' => '',
+            'robots_tag' => 'index, follow',
+            'og_description' => $this->settingModel->getValue('default_og_desc'),
+            'twitter_description' => $this->settingModel->getValue('default_twitter_desc'),
+            'schema_markup' => $this->settingModel->getValue('default_schema'),
+            'custom_head_tags' => $this->settingModel->getValue('default_custom_head'),
+            'custom_body' => $this->settingModel->getValue('default_custom_body'),
+            'custom_footer' => $this->settingModel->getValue('default_custom_footer'),
         ];
     }
 
@@ -552,7 +609,64 @@ class AdminBlogController extends Controller
         if (isset($_POST['status'])) {
             $old['status'] = $_POST['status'];
         }
+        if (isset($_POST['seo_title'])) {
+            $old['seo_title'] = $_POST['seo_title'];
+        }
+        if (isset($_POST['seo_description'])) {
+            $old['seo_description'] = $_POST['seo_description'];
+        }
+        if (isset($_POST['canonical_url'])) {
+            $old['canonical_url'] = $_POST['canonical_url'];
+        }
+        if (isset($_POST['robots_tag'])) {
+            $old['robots_tag'] = $_POST['robots_tag'];
+        }
+        if (isset($_POST['og_description'])) {
+            $old['og_description'] = $_POST['og_description'];
+        }
+        if (isset($_POST['twitter_description'])) {
+            $old['twitter_description'] = $_POST['twitter_description'];
+        }
+        if (isset($_POST['schema_markup'])) {
+            $old['schema_markup'] = $_POST['schema_markup'];
+        }
+        if (isset($_POST['custom_head_tags'])) {
+            $old['custom_head_tags'] = $_POST['custom_head_tags'];
+        }
+        if (isset($_POST['custom_body'])) {
+            $old['custom_body'] = $_POST['custom_body'];
+        }
+        if (isset($_POST['custom_footer'])) {
+            $old['custom_footer'] = $_POST['custom_footer'];
+        }
 
         return $old;
+    }
+
+    /**
+     * Delete a stored article thumbnail file if it exists.
+     */
+    private function deleteThumbnailFile(string $thumbnail): void
+    {
+        if ($thumbnail === '') {
+            return;
+        }
+        if (strpos($thumbnail, '/uploads/articles/') !== 0) {
+            return;
+        }
+
+        $filename = basename($thumbnail);
+        $path = __DIR__ . '/../../public/uploads/articles/' . $filename;
+        if (is_file($path)) {
+            unlink($path);
+        }
+    }
+
+    /**
+     * Validate and store an uploaded article thumbnail, returning its public path.
+     */
+    private function handleThumbnailUpload(array $file): string
+    {
+        return $this->processAndSaveImage($file, 'uploads/articles/', 'article');
     }
 }

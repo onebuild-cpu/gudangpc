@@ -31,23 +31,16 @@ class PublicArticleController extends Controller
      */
     public function index(): void
     {
-        $this->requireLogin();
-
-        $articles = $this->articleModel->findAll('created_at DESC');
-
-        // Filter only published articles
-        $publishedArticles = [];
-        foreach ($articles as $article) {
-            if ($article['status'] === 'published') {
-                $publishedArticles[] = $article;
-            }
-        }
+        $articles = $this->articleModel->findAllPublished('created_at DESC');
 
         $this->view('public/articles/index', [
             'pageTitle' => 'Articles',
             'metaDescription' => 'Articles and news from Gudang PC',
             'currentPage' => 'articles',
-            'articles' => array_values($publishedArticles),
+            'articles' => $articles,
+            'seo' => null,
+            'canonicalUrl' => Seo::absoluteUrl('/artikel'),
+            'ogImage' => '',
         ]);
     }
 
@@ -56,16 +49,24 @@ class PublicArticleController extends Controller
      */
     public function show(string $slug): void
     {
-        $this->requireLogin();
-
         $article = $this->articleModel->findBySlug($slug);
 
-        if (!$article || $article['status'] !== 'published') {
+        if (!$article) {
+            $this->showNotFound();
+            return;
+        }
+
+        if ($article['status'] !== 'published') {
             $this->showNotFound();
             return;
         }
 
         $seo = $this->seoMetaModel->findByMeta('article', (int) $article['id']);
+
+        $basePath = '';
+        if (isset($GLOBALS['base'])) {
+            $basePath = (string) $GLOBALS['base'];
+        }
 
         $articleTitle = '';
         if (isset($article['title'])) {
@@ -86,7 +87,7 @@ class PublicArticleController extends Controller
         $metaDescription = '';
         if (isset($seo['seo_description']) && $seo['seo_description'] !== '') {
             $metaDescription = (string) $seo['seo_description'];
-        } elseif (!empty($article['meta_description'])) {
+        } elseif (isset($article['meta_description']) && $article['meta_description'] !== '') {
             $metaDescription = (string) $article['meta_description'];
         } elseif (!empty($article['excerpt'])) {
             $metaDescription = \App\Core\Seo::plainText((string) $article['excerpt'], 160);
@@ -131,13 +132,13 @@ class PublicArticleController extends Controller
         // Determine og_image
         $ogImage = '';
         if (isset($article['thumbnail']) && $article['thumbnail'] !== '') {
-            $ogImage = Seo::absoluteUrl($GLOBALS['base'] . '/' . $article['thumbnail']);
+            $ogImage = Seo::absoluteUrl($basePath . '/' . $article['thumbnail']);
         }
 
         // Breadcrumbs
         $breadcrumbs = [
-            ['label' => 'Home', 'url' => $GLOBALS['base'] . '/'],
-            ['label' => 'Articles', 'url' => $GLOBALS['base'] . '/artikel'],
+            ['label' => 'Home', 'url' => $basePath . '/'],
+            ['label' => 'Articles', 'url' => $basePath . '/artikel'],
             ['label' => $articleTitle, 'url' => ''],
         ];
 
@@ -168,14 +169,14 @@ class PublicArticleController extends Controller
                 'headline' => $articleTitle,
                 'image' => $ogImage,
                 'author' => ['@type' => 'Organization', 'name' => 'Gudang PC'],
-                'publisher' => ['@type' => 'Organization', 'name' => 'Gudang PC', 'logo' => ['@type' => 'ImageObject', 'url' => $GLOBALS['base'] . 'assets/img/logo.png']],
+                'publisher' => ['@type' => 'Organization', 'name' => 'Gudang PC', 'logo' => ['@type' => 'ImageObject', 'url' => $basePath . '/assets/img/logo.png']],
                 'datePublished' => $article['created_at'],
                 'dateModified' => $article['updated_at'],
                 'excerpt' => htmlspecialchars((string) $article['excerpt']),
                 'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $canonicalUrl],
             ];
         }
-        $jsonLd[] = json_encode($articleSchema, JSON_UNESCAPED_JSON);
+        $jsonLd[] = json_encode($articleSchema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
         $this->view('public/articles/show', [
             'pageTitle' => $pageTitle,
