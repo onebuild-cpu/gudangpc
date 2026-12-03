@@ -80,9 +80,9 @@ if (!isset($metaDescription)) {
     <div class="row">
         <div class="col-12">
             <div class="d-flex gap-2 flex-wrap justify-content-center">
-                <a href="<?= $base ?>/categories" class="btn btn-outline-primary btn-sm">Jelajahi Kategori</a>
-                <a href="<?= $base ?>/brands" class="btn btn-outline-primary btn-sm">Lihat Semua Merek</a>
-                <a href="<?= $base ?>/how-it-works" class="btn btn-primary btn-sm">Pelajari Cara Kerja</a>
+                <a href="<?= $base ?>/categories" class="btn btn-outline-primary">Jelajahi Kategori</a>
+                <a href="<?= $base ?>/brands" class="btn btn-outline-primary">Lihat Semua Merek</a>
+                <a href="<?= $base ?>/how-it-works" class="btn btn-primary">Pelajari Cara Kerja</a>
             </div>
         </div>
     </div>
