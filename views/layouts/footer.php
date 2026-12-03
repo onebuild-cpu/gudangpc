@@ -33,12 +33,6 @@
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/mobile-phones">Mobile Phones</a></li>
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/monitors-and-displays">Monitor</a></li>
                     </ul>
-                    <h6 class="fw-bold mb-3">Sitemap</h6>
-                    <ul class="list-unstyled small">
-                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap.xml" target="_blank">Sitemap</a></li>
-                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap-articles.xml" target="_blank">Articles Sitemap</a></li>
-                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap-search.xml" target="_blank">Search Sitemap</a></li>
-                    </ul>
                 </div>
 
                 <div class="col-md-3 mb-4">
@@ -57,6 +51,12 @@
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/privacy">Kebijakan Privasi</a></li>
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/terms">Syarat &amp; Ketentuan</a></li>
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/disclosure">Pengungkapan Afiliasi</a></li>
+                    </ul>
+                    <h6 class="fw-bold mb-3">Sitemap</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap.xml" target="_blank">Sitemap</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap-articles.xml" target="_blank">Articles Sitemap</a></li>
+                        <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap-search.xml" target="_blank">Search Sitemap</a></li>
                     </ul>
                 </div>
             </div>
