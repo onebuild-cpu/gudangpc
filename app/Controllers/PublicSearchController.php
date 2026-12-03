@@ -125,6 +125,7 @@ class PublicSearchController extends Controller
 
         $parsed = $this->aiSearchService->parseQuery($normalized);
         if ($parsed === null) {
+            error_log('AI search parse returned no result for query: ' . $normalized);
             $this->renderFallback($normalized);
             return;
         }
@@ -150,6 +151,7 @@ class PublicSearchController extends Controller
                 'result_count' => 0,
             ]);
         } catch (\Exception $e) {
+            error_log('Search cache insert failed for "' . $normalized . '": ' . $e->getMessage());
             $this->renderFallback($normalized);
             return;
         }
@@ -482,7 +484,99 @@ class PublicSearchController extends Controller
             $products = $this->fallbackSearch($query);
         }
 
+        $this->logSearchQuery($query, $total);
+
         $this->renderSearchPage($query, $products, $total, 1, $totalPages, 'newest', '/search', ['q' => $query], '');
+    }
+
+    /**
+     * Record a search query in search_cache so it appears in Search Analytics.
+     *
+     * Used when AI parsing is unavailable or failed. Creates a keyword-only row
+     * when none exists, or refreshes the stored result count when one does.
+     * Failures go to the error log and never break the search page.
+     */
+    private function logSearchQuery(string $query, int $total): void
+    {
+        $normalized = strtolower(trim($query));
+        $normalized = preg_replace('/\s+/', ' ', $normalized);
+        if (!is_string($normalized)) {
+            return;
+        }
+        $normalized = trim($normalized);
+
+        if (mb_strlen($normalized) < 2) {
+            return;
+        }
+        if ($this->isBotRequest()) {
+            return;
+        }
+
+        try {
+            $existing = $this->searchCacheModel->findByQueryText($normalized);
+            if ($existing !== null) {
+                $existingId = 0;
+                if (isset($existing['id'])) {
+                    $existingId = (int) $existing['id'];
+                }
+                if ($existingId > 0) {
+                    $this->searchCacheModel->updateResultCount($existingId, $total);
+                }
+                return;
+            }
+
+            $slug = strtolower($normalized);
+            $slug = preg_replace('/[^a-z0-9]+/', '-', $slug);
+            if (!is_string($slug)) {
+                return;
+            }
+            $slug = trim($slug, '-');
+            if ($slug === '') {
+                return;
+            }
+
+            $keywords = explode(' ', $normalized);
+            $keywords = array_slice($keywords, 0, 5);
+
+            $aiJson = json_encode([
+                'category_slug' => null,
+                'keywords' => $keywords,
+                'sort' => 'newest',
+                'max_price' => null,
+                'min_price' => null,
+            ]);
+            if (!is_string($aiJson)) {
+                return;
+            }
+
+            $this->searchCacheModel->insert([
+                'query_text' => $normalized,
+                'query_slug' => $slug,
+                'ai_response_json' => $aiJson,
+                'result_count' => $total,
+            ]);
+        } catch (\Throwable $e) {
+            error_log('Search query logging failed for "' . $normalized . '": ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Detect crawlers and scripted clients so they do not fill Search Analytics.
+     */
+    private function isBotRequest(): bool
+    {
+        $agent = '';
+        if (isset($_SERVER['HTTP_USER_AGENT'])) {
+            $agent = (string) $_SERVER['HTTP_USER_AGENT'];
+        }
+        if ($agent === '') {
+            return true;
+        }
+        if (preg_match('/bot|crawl|spider|slurp|curl|wget|python-requests|headless/i', $agent) === 1) {
+            return true;
+        }
+
+        return false;
     }
 
     /**
