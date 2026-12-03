@@ -399,11 +399,7 @@ class AdminCategoryController extends Controller
 
         if ($isRoot) {
             if (isset($_POST['schema_markup'])) {
-                $schemaMarkup = Validator::sanitize($_POST['schema_markup'], 5000);
-                if ($schemaMarkup !== '' && json_decode($schemaMarkup) === null) {
-                    throw new Exception('Schema markup must be valid JSON.');
-                }
-                $seoData['schema_markup'] = $schemaMarkup;
+                $seoData['schema_markup'] = $this->cleanSchemaMarkup((string) $_POST['schema_markup']);
             }
 
             if (isset($_POST['custom_head_tags'])) {
@@ -420,6 +416,34 @@ class AdminCategoryController extends Controller
         }
 
         return $seoData;
+    }
+
+    /**
+     * Strip an optional outer script wrapper and validate the JSON-LD payload.
+     */
+    private function cleanSchemaMarkup(string $raw): string
+    {
+        $value = trim($raw);
+
+        if ($value === '') {
+            return '';
+        }
+
+        if (preg_match('/^<script\b[^>]*>(.*)<\/script>$/is', $value, $matches) === 1) {
+            $value = trim($matches[1]);
+        }
+
+        if ($value === '') {
+            return '';
+        }
+
+        json_decode($value);
+
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            throw new Exception('Schema markup must be valid JSON.');
+        }
+
+        return $value;
     }
 
     /**
