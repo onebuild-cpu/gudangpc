@@ -1,4 +1,4 @@
-    </main>
+</main>
 
     <?php
     $base = '';
@@ -8,6 +8,10 @@
     $nonce = '';
     if (isset($GLOBALS['csp_nonce'])) {
         $nonce = $GLOBALS['csp_nonce'];
+    }
+    $customFooterOutput = '';
+    if (isset($GLOBALS['seo_custom_footer_rendered'])) {
+        $customFooterOutput = (string) $GLOBALS['seo_custom_footer_rendered'];
     }
     ?>
 
@@ -76,11 +80,9 @@
     <?php if ($loadSummernote): ?>
     <script src="<?= $base ?>/assets/js/summernote-bs5.min.js?v=1.0.1" nonce="<?= $nonce ?>"></script>
     <?php endif; ?>
-    <?php if (isset($seo) && is_array($seo)): ?>
-        <?php if (isset($seo['custom_footer']) && $seo['custom_footer'] !== ''): ?>
-        <?php /* Admin-authored footer snippet from seo_meta, printed raw on purpose. */ ?>
-        <?= $seo['custom_footer'] ?>
-        <?php endif; ?>
+    <?php if ($customFooterOutput !== ''): ?>
+    <?php /* Admin-authored footer snippet from seo_meta, printed raw on purpose. */ ?>
+    <?= $customFooterOutput ?>
     <?php endif; ?>
 </body>
 </html>

@@ -41,6 +41,24 @@ if (!isset($seo)) {
 if (!is_array($seo)) {
     $seo = null;
 }
+
+// Load global SEO Defaults fallback if available
+$seoDefaults = null;
+if (isset($GLOBALS['seo_defaults']) && is_array($GLOBALS['seo_defaults'])) {
+    $seoDefaults = $GLOBALS['seo_defaults'];
+} elseif (isset($pdo) && $pdo instanceof \PDO) {
+    try {
+        $seoModelForLayout = new \App\Models\SeoMetaModel($pdo);
+        $fetchedDefaults = $seoModelForLayout->findByEntity('default', 0);
+        if (is_array($fetchedDefaults)) {
+            $seoDefaults = $fetchedDefaults;
+            $GLOBALS['seo_defaults'] = $fetchedDefaults;
+        }
+    } catch (\Throwable $e) {
+        $seoDefaults = null;
+    }
+}
+
 if (!isset($canonicalUrl)) {
     $canonicalUrl = '';
 }
@@ -58,6 +76,9 @@ if (!isset($jsonLd)) {
 }
 
 $robotsValue = 'index, follow';
+if ($seoDefaults !== null && isset($seoDefaults['robots_tag']) && $seoDefaults['robots_tag'] !== '') {
+    $robotsValue = (string) $seoDefaults['robots_tag'];
+}
 if ($seo !== null) {
     if (isset($seo['robots_tag']) && $seo['robots_tag'] !== '') {
         $robotsValue = (string) $seo['robots_tag'];
@@ -72,6 +93,13 @@ $seoOgDescriptionValue = (string) $metaDescription;
 $twitterTitleValue = '';
 $seoTwitterDescriptionValue = '';
 $ogImageValue = '';
+
+if ($seoDefaults !== null && isset($seoDefaults['og_image']) && $seoDefaults['og_image'] !== '') {
+    $ogImageValue = (string) $seoDefaults['og_image'];
+    if (preg_match('~^https?://~i', $ogImageValue) !== 1) {
+        $ogImageValue = \App\Core\Seo::absoluteUrl($ogImageValue);
+    }
+}
 
 if ($seo !== null) {
     if (isset($seo['seo_title']) && $seo['seo_title'] !== '') {
@@ -123,19 +151,47 @@ if ($seo !== null) {
     }
 }
 
-$seoCustomHeadTagsValue = '';
-if ($seo !== null) {
-    if (isset($seo['custom_head_tags']) && $seo['custom_head_tags'] !== '') {
-        $seoCustomHeadTagsValue = (string) $seo['custom_head_tags'];
+// Combine global SEO Defaults custom tags with per-page SEO custom tags and attach CSP nonce
+$injectNonceToScripts = function (string $html, string $cspNonce): string {
+    if ($html === '' || $cspNonce === '') {
+        return $html;
     }
+    $escapedNonce = htmlspecialchars($cspNonce, ENT_QUOTES, 'UTF-8');
+    $updated = preg_replace(
+        '/<script(?![^>]*\bnonce=)([^>]*)>/i',
+        '<script nonce="' . $escapedNonce . '"$1>',
+        $html
+    );
+    if ($updated === null) {
+        return $html;
+    }
+    return $updated;
+};
+
+$seoCustomHeadTagsValue = '';
+if ($seoDefaults !== null && isset($seoDefaults['custom_head_tags']) && $seoDefaults['custom_head_tags'] !== '') {
+    $seoCustomHeadTagsValue .= $injectNonceToScripts((string) $seoDefaults['custom_head_tags'], $nonce) . "\n";
+}
+if ($seo !== null && isset($seo['custom_head_tags']) && $seo['custom_head_tags'] !== '') {
+    $seoCustomHeadTagsValue .= $injectNonceToScripts((string) $seo['custom_head_tags'], $nonce) . "\n";
 }
 
 $seoCustomBodyValue = '';
-if ($seo !== null) {
-    if (isset($seo['custom_body']) && $seo['custom_body'] !== '') {
-        $seoCustomBodyValue = (string) $seo['custom_body'];
-    }
+if ($seoDefaults !== null && isset($seoDefaults['custom_body']) && $seoDefaults['custom_body'] !== '') {
+    $seoCustomBodyValue .= $injectNonceToScripts((string) $seoDefaults['custom_body'], $nonce) . "\n";
 }
+if ($seo !== null && isset($seo['custom_body']) && $seo['custom_body'] !== '') {
+    $seoCustomBodyValue .= $injectNonceToScripts((string) $seo['custom_body'], $nonce) . "\n";
+}
+
+$seoCustomFooterValue = '';
+if ($seoDefaults !== null && isset($seoDefaults['custom_footer']) && $seoDefaults['custom_footer'] !== '') {
+    $seoCustomFooterValue .= $injectNonceToScripts((string) $seoDefaults['custom_footer'], $nonce) . "\n";
+}
+if ($seo !== null && isset($seo['custom_footer']) && $seo['custom_footer'] !== '') {
+    $seoCustomFooterValue .= $injectNonceToScripts((string) $seo['custom_footer'], $nonce) . "\n";
+}
+$GLOBALS['seo_custom_footer_rendered'] = $seoCustomFooterValue;
 ?>
 <!DOCTYPE html>
 <html lang="id">
