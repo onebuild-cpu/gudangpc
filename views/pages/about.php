@@ -88,33 +88,4 @@ if (!isset($metaDescription)) {
     </div>
 </div>
 
-<!-- SEO & GEO Schema Markup -->
-<div class="mt-5">
-    <h2 class="fw-bold mb-3">Data Terstruktur (Schema Markup)</h2>
-    <p class="text-muted small">
-        Berikut adalah Schema Markup yang terintegrasi di halaman ini untuk optimalisasi SEO & GEO pada mesin pencari dan AI.
-    </p>
-    <div class="bg-light p-4 rounded-3 mb-3">
-        <code class="small" style="font-size: 0.8rem;">{
-  "@context": "https://schema.org",
-  "@type": "AboutPage",
-  "name": "Gudang PC",
-  "url": "https://gudangpc.com",
-  "description": "Platform direktori dan pembanding harga komponen PC, laptop, periferal, dan gadget di Indonesia. membantu perakit PC, pekerja kreatif, gamer, maupun pembeli harian menemukan penawaran terbaik secara cepat tanpa harus membuka puluhan tab marketplace satu per satu",
-  "author": "Gudang PC"
-}</code>
-    </div>
-    <div class="bg-light p-4 rounded-3">
-        <code class="small" style="font-size: 0.8rem;">{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "url": "https://gudangpc.com",
-  "name": "Gudang PC",
-  "description": "Platform direktori dan pembanding harga komponen PC, laptop, periferal, dan gadget di Indonesia",
-  "logo": "https://gudangpc.com/assets/img/logo.png"
-}</code>
-    </div>
-</div>
-</div>
-
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>
