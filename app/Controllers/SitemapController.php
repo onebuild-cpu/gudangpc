@@ -57,7 +57,7 @@ class SitemapController extends Controller
             }
             $lastmod = '';
             if (isset($category['updated_at']) && $category['updated_at'] !== null) {
-                $lastmod = str_replace(' ', 'T', (string) $category['updated_at']);
+                $lastmod = $this->formatLastmod((string) $category['updated_at']);
             }
             $urls[] = ['loc' => $base . '/' . $slug, 'lastmod' => $lastmod];
         }
@@ -69,7 +69,7 @@ class SitemapController extends Controller
             }
             $lastmod = '';
             if (isset($brand['updated_at']) && $brand['updated_at'] !== null) {
-                $lastmod = str_replace(' ', 'T', (string) $brand['updated_at']);
+                $lastmod = $this->formatLastmod((string) $brand['updated_at']);
             }
             $urls[] = ['loc' => $base . '/brand/' . $slug, 'lastmod' => $lastmod];
         }
@@ -85,7 +85,7 @@ class SitemapController extends Controller
             }
             $lastmod = '';
             if (isset($product['updated_at']) && $product['updated_at'] !== null) {
-                $lastmod = str_replace(' ', 'T', (string) $product['updated_at']);
+                $lastmod = $this->formatLastmod((string) $product['updated_at']);
             }
             $urls[] = ['loc' => $base . '/' . $categorySlug . '/' . $productSlug, 'lastmod' => $lastmod];
         }
@@ -118,9 +118,9 @@ class SitemapController extends Controller
 
             $lastmod = '';
             if (isset($article['updated_at']) && $article['updated_at'] !== null) {
-                $lastmod = str_replace(' ', 'T', (string) $article['updated_at']);
+                $lastmod = $this->formatLastmod((string) $article['updated_at']);
             } elseif (isset($article['created_at']) && $article['created_at'] !== null) {
-                $lastmod = str_replace(' ', 'T', (string) $article['created_at']);
+                $lastmod = $this->formatLastmod((string) $article['created_at']);
             }
 
             $urls[] = ['loc' => $base . '/artikel/' . $slug, 'lastmod' => $lastmod];
@@ -152,15 +152,33 @@ class SitemapController extends Controller
 
             $lastmod = '';
             if (isset($landing['updated_at']) && $landing['updated_at'] !== null) {
-                $lastmod = str_replace(' ', 'T', (string) $landing['updated_at']);
+                $lastmod = $this->formatLastmod((string) $landing['updated_at']);
             } elseif (isset($landing['promoted_at']) && $landing['promoted_at'] !== null) {
-                $lastmod = str_replace(' ', 'T', (string) $landing['promoted_at']);
+                $lastmod = $this->formatLastmod((string) $landing['promoted_at']);
             }
 
             $urls[] = ['loc' => $base . '/search/' . $slug, 'lastmod' => $lastmod];
         }
 
         $this->renderSitemap($urls);
+    }
+
+    /**
+     * Format a database datetime string as valid W3C ISO 8601 with timezone offset.
+     */
+    private function formatLastmod(string $datetime): string
+    {
+        $trimmed = trim($datetime);
+        if ($trimmed === '') {
+            return '';
+        }
+
+        $timestamp = strtotime($trimmed);
+        if ($timestamp === false) {
+            return '';
+        }
+
+        return date('c', $timestamp);
     }
 
     /**
