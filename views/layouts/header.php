@@ -44,19 +44,41 @@ if (!is_array($seo)) {
 
 // Load global SEO Defaults fallback if available
 $seoDefaults = null;
+$seoDebug = '';
 if (isset($GLOBALS['seo_defaults']) && is_array($GLOBALS['seo_defaults'])) {
     $seoDefaults = $GLOBALS['seo_defaults'];
-} elseif (isset($pdo) && $pdo instanceof \PDO) {
-    try {
-        $seoModelForLayout = new \App\Models\SeoMetaModel($pdo);
-        $fetchedDefaults = $seoModelForLayout->findByMeta('default', 0);
-        if (is_array($fetchedDefaults)) {
-            $seoDefaults = $fetchedDefaults;
-            $GLOBALS['seo_defaults'] = $fetchedDefaults;
+    $seoDebug = 'loaded from globals';
+} else {
+    $layoutPdo = null;
+    if (isset($pdo) && $pdo instanceof \PDO) {
+        $layoutPdo = $pdo;
+    } elseif (isset($GLOBALS['pdo']) && $GLOBALS['pdo'] instanceof \PDO) {
+        $layoutPdo = $GLOBALS['pdo'];
+    }
+
+    if ($layoutPdo === null) {
+        $seoDebug = 'no PDO available inside the view';
+    } else {
+        try {
+            $seoModelForLayout = new \App\Models\SeoMetaModel($layoutPdo);
+            $fetchedDefaults = $seoModelForLayout->findByMeta('default', 0);
+            if (is_array($fetchedDefaults)) {
+                $seoDefaults = $fetchedDefaults;
+                $GLOBALS['seo_defaults'] = $fetchedDefaults;
+                $seoDebug = 'loaded row id ' . (string) $fetchedDefaults['id'];
+            } else {
+                $typeStmt = $layoutPdo->query('SELECT meta_type, meta_id FROM seo_meta GROUP BY meta_type, meta_id LIMIT 20');
+                $typeRows = $typeStmt->fetchAll(\PDO::FETCH_ASSOC);
+                $typeList = [];
+                foreach ($typeRows as $typeRow) {
+                    $typeList[] = $typeRow['meta_type'] . '/' . $typeRow['meta_id'];
+                }
+                $seoDebug = 'no row for default/0. rows in seo_meta: ' . implode(', ', $typeList);
+            }
+        } catch (\Throwable $e) {
+            error_log('SEO defaults load failed: ' . $e->getMessage());
+            $seoDebug = 'error: ' . str_replace('--', '- -', $e->getMessage());
         }
-    } catch (\Throwable $e) {
-        error_log('SEO defaults load failed: ' . $e->getMessage());
-        $seoDefaults = null;
     }
 }
 
