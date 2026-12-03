@@ -39,6 +39,7 @@
 }
 </style>
 
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -79,6 +80,7 @@
     }
   ]
 }
+</script>
 
 <div>
     <section class="parallax-hero">
