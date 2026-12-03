@@ -151,8 +151,13 @@ safe_header("Referrer-Policy: strict-origin-when-cross-origin");
 safe_header("X-Permitted-Cross-Domain-Policies: none");
 safe_header("Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()");
 
-// COOP only on HTTPS
-if ($isHttps) {
+// COOP only on HTTPS. Skipped while GTM / Tag Assistant preview is opening the site,
+// because same-origin COOP cuts the window link that Tag Assistant needs.
+$isGtmPreview = false;
+if (isset($_GET['gtm_debug'])) {
+    $isGtmPreview = true;
+}
+if ($isHttps && !$isGtmPreview) {
     safe_header("Cross-Origin-Opener-Policy: same-origin");
 }
 
