@@ -48,7 +48,7 @@ if (isset($category['description'])) {
         }
         ?>
 
-        <div class="row align-items-start mb-5 mt-3">
+        <div class="row mb-5 mt-3">
             <div class="col-md-8">
                 <h1 class="fw-bold mb-3"><?= htmlspecialchars((string) $category['name']) ?></h1>
                 <?php if ($categoryDescriptionHtml !== ''): ?>

@@ -186,7 +186,7 @@ if ($seo !== null) {
     <link rel="stylesheet" href="<?= $base ?>/assets/css/summernote-bs5.min.css?v=1.0.1" nonce="<?= $nonce ?>">
     <?php endif; ?>
     <link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap.min.css?v=1.0.1">
-    <link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.1">
+    <link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.2">
     
     <!-- CSP Nonce for inline scripts/styles -->
     <meta name="csp-nonce" content="<?= $nonce ?>">
