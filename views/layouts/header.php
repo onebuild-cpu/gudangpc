@@ -228,6 +228,11 @@ if (isset($GLOBALS['requestUri'])) {
         $isDashboardLayout = true;
     }
 }
+
+$isHomepage = false;
+if (isset($GLOBALS['requestUri']) && $GLOBALS['requestUri'] === '') {
+    $isHomepage = true;
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -286,7 +291,10 @@ if (isset($GLOBALS['requestUri'])) {
     <link rel="icon" type="image/x-icon" href="<?= $base ?>/favicon.ico"> 
 
     <link rel="preload" href="<?= $base ?>/assets/fonts/Poppins-Black.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="<?= $base ?>/assets/fonts/bootstrap-icons.woff2" as="font" type="font/woff2" crossorigin>
+    <?php if ($isHomepage): ?>
+    <link rel="preload" href="<?= $base ?>/uploads/images/hero-layer-bottom-portrait-opt.webp" as="image" type="image/webp" media="(max-width: 980px)" fetchpriority="high">
+    <link rel="preload" href="<?= $base ?>/uploads/images/hero-layer-bottom-landscape-opt.webp" as="image" type="image/webp" media="(min-width: 981px)" fetchpriority="high">
+    <?php endif; ?>
 
     <?php if ($isDashboardLayout): ?>
     <link rel="preload" href="<?= $base ?>/assets/css/bootstrap-icons.min.css?v=1.0.2" as="style" data-async-style>
@@ -303,7 +311,7 @@ if (isset($GLOBALS['requestUri'])) {
     <?php else: ?>
     <link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap.public.min.css?v=1.0.0">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.3">
+    <link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.4">
     
     <!-- CSP Nonce for inline scripts/styles -->
     <meta name="csp-nonce" content="<?= $nonce ?>">

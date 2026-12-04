@@ -6,7 +6,8 @@ body {
 
 @font-face {
     font-family: 'Figtree';
-    src: url('../fonts/Figtree-Regular.ttf') format('truetype');
+    src: url('../fonts/Figtree-Regular.woff2') format('woff2'),
+         url('../fonts/Figtree-Regular.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -14,7 +15,8 @@ body {
 
 @font-face {
     font-family: 'Figtree';
-    src: url('../fonts/Figtree-Bold.ttf') format('truetype');
+    src: url('../fonts/Figtree-Bold.woff2') format('woff2'),
+         url('../fonts/Figtree-Bold.ttf') format('truetype');
     font-weight: 600;
     font-style: normal;
     font-display: swap;
@@ -22,7 +24,8 @@ body {
 
 @font-face {
     font-family: 'Figtree';
-    src: url('../fonts/Figtree-Bold.ttf') format('truetype');
+    src: url('../fonts/Figtree-Bold.woff2') format('woff2'),
+         url('../fonts/Figtree-Bold.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
     font-display: swap;

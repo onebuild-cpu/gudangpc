@@ -87,8 +87,8 @@
         <!-- Layer 1: Background (bottom layer) -->
         <div class="parallax-layer layer-1" data-speed="0.2">
             <picture>
-                <source media="(min-width: 981px)" srcset="<?= $base ?>/uploads/images/hero-layer-bottom-landscape.webp">
-                <img src="<?= $base ?>/uploads/images/hero-layer-bottom-portrait.webp" alt="" class="parallax-img" fetchpriority="high">
+                <source media="(min-width: 981px)" srcset="<?= $base ?>/uploads/images/hero-layer-bottom-landscape-opt.webp" type="image/webp">
+                <img src="<?= $base ?>/uploads/images/hero-layer-bottom-portrait-opt.webp" alt="" class="parallax-img" width="800" height="1433" loading="eager" decoding="async" fetchpriority="high">
             </picture>
             <div class="parallax-fallback">LAYER 1 (Large Items)</div>
         </div>
