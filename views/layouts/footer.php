@@ -19,7 +19,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-3 mb-4">
-                    <h5 class="fw-bold mb-3"><span class="text-white">Gudang</span><span class="text-danger">PC</span></h5>
+                    <p class="h5 fw-bold mb-3"><span class="text-white">Gudang</span><span class="text-danger">PC</span></p>
                     <p class="small">GudangPC adalah situs perbandingan harga PC dan gadget terlengkap di Indonesia. Temukan harga terbaik dari Tokopedia, Shopee, TikTok Shop, dan Lazada.</p>
                     <div class="d-flex gap-3">
                         <a href="#" class="text-light" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
@@ -29,7 +29,7 @@
                 </div>
 
                 <div class="col-md-3 mb-4">
-                    <h6 class="fw-bold mb-3">Kategori Populer</h6>
+                    <p class="h6 fw-bold mb-3">Kategori Populer</p>
                     <ul class="list-unstyled small">
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/laptops-tablets">Laptops & Tablets</a></li>
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/pc-components">PC Components</a></li>
@@ -40,7 +40,7 @@
                 </div>
 
                 <div class="col-md-3 mb-4">
-                    <h6 class="fw-bold mb-3">Informasi</h6>
+                    <p class="h6 fw-bold mb-3">Informasi</p>
                     <ul class="list-unstyled small">
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/about">Tentang Kami</a></li>
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/how-it-works">Cara Kerja</a></li>
@@ -50,13 +50,13 @@
                 </div>
 
                 <div class="col-md-3 mb-4">
-                    <h6 class="fw-bold mb-3">Legal &amp; Pengungkapan</h6>
+                    <p class="h6 fw-bold mb-3">Legal &amp; Pengungkapan</p>
                     <ul class="list-unstyled small">
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/privacy">Kebijakan Privasi</a></li>
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/terms">Syarat &amp; Ketentuan</a></li>
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/disclosure">Pengungkapan Afiliasi</a></li>
                     </ul>
-                    <h6 class="fw-bold mb-3">Sitemap</h6>
+                    <p class="h6 fw-bold mb-3">Sitemap</p>
                     <ul class="list-unstyled small">
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap.xml" target="_blank">Sitemap</a></li>
                         <li class="mb-2"><a class="text-light text-decoration-none" href="<?= $base ?>/sitemap-articles.xml" target="_blank">Articles Sitemap</a></li>

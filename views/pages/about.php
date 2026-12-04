@@ -45,7 +45,7 @@ if (!isset($metaDescription)) {
         </div>
         <div class="col-md-6 mb-3 mb-md-0">
             <div class="about-card p-4 h-100">
-                <h4 class="fw-bold mb-3">Cakupan Marketplace Utama</h4>
+                <h3 class="h4 fw-bold mb-3">Cakupan Marketplace Utama</h3>
                 <p class="text-muted small mb-0">
                     Gudang PC mengumpulkan dan menyelaraskan data harga dari berbagai platform marketplace seperti Tokopedia, Shopee, TikTok Shop, dan Lazada dalam satu tampilan yang bersih dan mudah dibandingkan. Kami mencakup seluruh marketplace utama di Indonesia untuk memberikan pilihan terluas kepada pengguna.
                 </p>
@@ -53,7 +53,7 @@ if (!isset($metaDescription)) {
         </div>
         <div class="col-md-6">
             <div class="about-card p-4 h-100">
-                <h4 class="fw-bold mb-3">Katalog Terstruktur & Akurat</h4>
+                <h3 class="h4 fw-bold mb-3">Katalog Terstruktur & Akurat</h3>
                 <p class="text-muted small mb-0">
                     Kami mengelompokkan produk berdasarkan kategori spesifik, merek resmi, serta kode model (part number) untuk meminimalkan risiko salah beli komponen yang tidak kompatibel. Setiap produk dilengkapi detail spesifikasi yang akurat.
                 </p>
@@ -65,7 +65,7 @@ if (!isset($metaDescription)) {
     <div class="row mb-5">
         <div class="col-12">
             <div class="p-4 rounded-3" style="background-color: #f8f9fa;">
-                <h4 class="fw-bold mb-2">Bagaimana Kami Menjaga Independensi</h4>
+                <h3 class="h4 fw-bold mb-2">Bagaimana Kami Menjaga Independensi</h3>
                 <p class="text-muted small">
                     Gudang PC bukanlah toko online dan tidak menjual barang atau memproses pembayaran secara langsung. Seluruh transaksi tetap dilakukan langsung di marketplace pilihan pengguna dengan perlindungan pembeli penuh dari platform terkait.
                 </p>
