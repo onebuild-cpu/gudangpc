@@ -153,7 +153,7 @@ safe_header("Permissions-Policy: geolocation=(), microphone=(), camera=(), payme
 
 // Keep opener relationship intact across all page navigations so Google Tag Assistant stays connected
 if ($isHttps) {
-    safe_header("Cross-Origin-Opener-Policy: same-origin-allow-popups");
+    safe_header("Cross-Origin-Opener-Policy: unsafe-none");
 }
 
 // HSTS only on HTTPS

@@ -349,6 +349,16 @@ if (isset($GLOBALS['requestUri']) && $GLOBALS['requestUri'] === '') {
                     document.head.appendChild(gtmScript);
                 }
             }
+
+            var isGtmPreview = window.location.search.indexOf('gtm_debug=') !== -1 ||
+                (typeof window.name === 'string' && window.name.indexOf('gtm_debug') !== -1) ||
+                (document.referrer && document.referrer.indexOf('tagassistant.google.com') !== -1);
+
+            if (isGtmPreview) {
+                loadGtm();
+                return;
+            }
+
             var gtmEvents = ['scroll', 'touchstart', 'mousemove', 'keydown'];
             function triggerGtm() {
                 loadGtm();
