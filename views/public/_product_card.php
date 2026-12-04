@@ -51,10 +51,10 @@ if ($cardOfferCount <= 0) {
         <?php else: ?>
             <?php if ($productUrl !== ''): ?>
                 <a href="<?= htmlspecialchars($productUrl) ?>" class="product-card-link moved-card-fill">
-                    <img src="<?= $base . htmlspecialchars($cardImagePath) ?>" alt="<?= htmlspecialchars($cardName) ?>" class="product-card-img" loading="lazy">
+                    <img src="<?= $base . htmlspecialchars($cardImagePath) ?>" alt="<?= htmlspecialchars($cardName) ?>" class="product-card-img" loading="lazy" decoding="async">
                 </a>
             <?php else: ?>
-                <img src="<?= $base . htmlspecialchars($cardImagePath) ?>" alt="<?= htmlspecialchars($cardName) ?>" class="product-card-img" loading="lazy">
+                <img src="<?= $base . htmlspecialchars($cardImagePath) ?>" alt="<?= htmlspecialchars($cardName) ?>" class="product-card-img" loading="lazy" decoding="async">
             <?php endif; ?>
         <?php endif; ?>
 

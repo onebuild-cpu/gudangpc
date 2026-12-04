@@ -74,7 +74,7 @@
         </div>
     </footer>
 
-    <script src="<?= $base ?>/assets/js/frontend.js?v=1.0.1" defer></script>
+    <script src="<?= $base ?>/assets/js/frontend.js?v=1.0.2" defer></script>
     <script src="<?= $base ?>/assets/js/jquery.min.js?v=1.0.2" defer nonce="<?= $nonce ?>"></script>
     <script src="<?= $base ?>/assets/js/bootstrap.bundle.min.js?v=1.0.2" defer nonce="<?= $nonce ?>"></script>
     <?php if (!isset($loadSummernote)) { $loadSummernote = false; } ?>

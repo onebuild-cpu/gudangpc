@@ -1,44 +1,6 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
 <?php require_once __DIR__ . '/../layouts/navbar.php'; ?>
 
-<style>
-.brand-grid .brand-grid-item {
-    flex: 0 0 33.333333%;
-    width: 33.333333%;
-}
-@media (min-width: 992px) {
-    .brand-grid .brand-grid-item { flex: 0 0 12.5%; width: 12.5%; }
-}
-.brand-grid-item {
-    padding: 0 var(--bs-gutter-x);
-}
-.brand-item {
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    margin-bottom: 0;
-}
-.brand-logo-wrapper {
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 0.5rem;
-}
-.brand-logo-wrapper img {
-    max-height: 36px;
-    max-width: 75px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-}
-.brand-name {
-    font-size: 0.85rem;
-    color: #333;
-    text-align: center;
-}
-</style>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -144,7 +106,7 @@
                                 <?php if ($categoryImagePath === ''): ?>
                                     <i class="bi bi-tag category-card-icon"></i>
                                 <?php else: ?>
-                                    <img src="<?= $base . htmlspecialchars($categoryImagePath) ?>" alt="<?= htmlspecialchars((string) $category['name']) ?>">
+                                    <img src="<?= $base . htmlspecialchars($categoryImagePath) ?>" alt="<?= htmlspecialchars((string) $category['name']) ?>" loading="lazy" decoding="async">
                                 <?php endif; ?>
                             </div>
                             <div class="category-card-name">
@@ -176,7 +138,7 @@
                             <div class="brand-item h-100">
                                 <div class="brand-logo-wrapper">
                                     <?php if ($brandLogoPath !== ''): ?>
-                                        <img src="<?= $base . htmlspecialchars($brandLogoPath) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?>" style="max-height: 36px; max-width: 75px; width: auto; height: auto; object-fit: contain;">
+                                        <img src="<?= $base . htmlspecialchars($brandLogoPath) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?>" class="brand-logo-home" loading="lazy" decoding="async">
                                     <?php else: ?>
                                         <div class="brand-logo-placeholder">
                                             <span class="text-muted small">Brand</span>

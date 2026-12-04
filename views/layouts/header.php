@@ -204,6 +204,37 @@ if ($seo !== null && isset($seo['custom_head_tags']) && $seo['custom_head_tags']
     $seoCustomHeadTagsValue .= $injectNonceToScripts((string) $seo['custom_head_tags'], $nonce) . "\n";
 }
 
+// Defer a Google Tag Manager snippet injected through custom head tags so it
+// does not compete with the largest contentful paint. The dataLayer is created
+// immediately, GTM loads on first interaction or 2500 ms after window load.
+$deferredGtmId = '';
+if ($seoCustomHeadTagsValue !== '') {
+    if (preg_match('/GTM-[A-Z0-9]+/', $seoCustomHeadTagsValue, $gtmIdMatches) === 1) {
+        $deferredGtmId = $gtmIdMatches[0];
+        $filteredHeadTags = preg_replace_callback(
+            '~<script\b[^>]*>.*?</script>~is',
+            function (array $scriptMatch) {
+                $scriptHtml = $scriptMatch[0];
+                $isGtmScript = false;
+                if (strpos($scriptHtml, 'googletagmanager.com/gtm.js') !== false) {
+                    $isGtmScript = true;
+                }
+                if (strpos($scriptHtml, 'gtm.start') !== false) {
+                    $isGtmScript = true;
+                }
+                if ($isGtmScript) {
+                    return '';
+                }
+                return $scriptHtml;
+            },
+            $seoCustomHeadTagsValue
+        );
+        if ($filteredHeadTags !== null) {
+            $seoCustomHeadTagsValue = $filteredHeadTags;
+        }
+    }
+}
+
 $seoCustomBodyValue = '';
 if ($seoDefaults !== null && isset($seoDefaults['custom_body']) && $seoDefaults['custom_body'] !== '') {
     $seoCustomBodyValue .= $injectNonceToScripts((string) $seoDefaults['custom_body'], $nonce) . "\n";
@@ -288,6 +319,44 @@ if (isset($GLOBALS['requestUri']) && $GLOBALS['requestUri'] === '') {
     <?= $seoCustomHeadTagsValue ?>
     <?php endif; ?>
 
+    <?php if ($deferredGtmId !== ''): ?>
+    <script nonce="<?= htmlspecialchars($nonce, ENT_QUOTES, 'UTF-8') ?>">
+(function () {
+    window.dataLayer = window.dataLayer || [];
+    var gtmLoaded = false;
+    function loadGtm() {
+        if (gtmLoaded) {
+            return;
+        }
+        gtmLoaded = true;
+        window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+        var firstScript = document.getElementsByTagName('script')[0];
+        var gtmScript = document.createElement('script');
+        gtmScript.async = true;
+        gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=<?= $deferredGtmId ?>';
+        if (firstScript && firstScript.parentNode) {
+            firstScript.parentNode.insertBefore(gtmScript, firstScript);
+        } else {
+            document.head.appendChild(gtmScript);
+        }
+    }
+    var gtmEvents = ['scroll', 'touchstart', 'mousemove', 'keydown'];
+    function triggerGtm() {
+        loadGtm();
+        for (var i = 0; i < gtmEvents.length; i++) {
+            window.removeEventListener(gtmEvents[i], triggerGtm);
+        }
+    }
+    for (var i = 0; i < gtmEvents.length; i++) {
+        window.addEventListener(gtmEvents[i], triggerGtm, {passive: true});
+    }
+    window.addEventListener('load', function () {
+        window.setTimeout(loadGtm, 2500);
+    });
+})();
+    </script>
+    <?php endif; ?>
+
     <link rel="icon" type="image/x-icon" href="<?= $base ?>/favicon.ico"> 
 
     <link rel="preload" href="<?= $base ?>/assets/fonts/Poppins-Black.woff2" as="font" type="font/woff2" crossorigin>
@@ -303,15 +372,65 @@ if (isset($GLOBALS['requestUri']) && $GLOBALS['requestUri'] === '') {
     <link rel="preload" href="<?= $base ?>/assets/css/bootstrap-icons.public.min.css?v=1.0.0" as="style" data-async-style>
     <noscript><link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap-icons.public.min.css?v=1.0.0"></noscript>
     <?php endif; ?>
+
+    <?php if (!$isDashboardLayout): ?>
+    <style nonce="<?= htmlspecialchars($nonce, ENT_QUOTES, 'UTF-8') ?>">
+@font-face{font-family:'Figtree';src:url('<?= $base ?>/assets/fonts/Figtree-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Figtree';src:url('<?= $base ?>/assets/fonts/Figtree-Bold.woff2') format('woff2');font-weight:600 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Poppins';src:url('<?= $base ?>/assets/fonts/Poppins-Black.woff2') format('woff2');font-weight:700 900;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:1rem;font-weight:400;line-height:1.5;color:#212529;background-color:#fff}
+h1,h2{margin-top:0;margin-bottom:.5rem;font-weight:500;line-height:1.2}
+h1{font-size:2.5rem}
+h2{font-size:2rem}
+img{vertical-align:middle}
+.container{width:100%;max-width:1280px;margin-right:auto;margin-left:auto;padding-right:.75rem;padding-left:.75rem}
+.navbar{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:.5rem 0}
+.navbar>.container{display:flex;flex-wrap:inherit;align-items:center;justify-content:space-between}
+.navbar-brand{padding-top:.3125rem;padding-bottom:.3125rem;margin-right:1rem;font-size:1.25rem;text-decoration:none;white-space:nowrap}
+.navbar-toggler{padding:.25rem .75rem;font-size:1.25rem;line-height:1;background-color:transparent;border:1px solid rgba(0,0,0,.15);border-radius:.375rem}
+.navbar-toggler-icon{display:inline-block;width:1.5em;height:1.5em;vertical-align:middle;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2833,37,41,0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");background-repeat:no-repeat;background-position:center;background-size:100%}
+.collapse:not(.show){display:none}
+.navbar-collapse{flex-grow:1;flex-basis:100%;align-items:center}
+.navbar-nav{display:flex;flex-direction:column;padding-left:0;margin-bottom:0;list-style:none}
+.nav-link{display:block;padding:.5rem 0;text-decoration:none;color:rgba(33,37,41,.65)}
+.d-flex{display:flex!important}
+.align-items-center{align-items:center!important}
+.me-2{margin-right:.5rem!important}
+.ms-auto{margin-left:auto!important}
+.mx-auto{margin-right:auto!important;margin-left:auto!important}
+.my-2{margin-top:.5rem!important;margin-bottom:.5rem!important}
+.d-none{display:none!important}
+@media (min-width:768px){.d-md-inline{display:inline!important}}
+@media (min-width:992px){.navbar-expand-lg{flex-wrap:nowrap;justify-content:flex-start}.navbar-expand-lg .navbar-collapse{display:flex!important;flex-basis:auto}.navbar-expand-lg .navbar-toggler{display:none}.navbar-expand-lg .navbar-nav{flex-direction:row}.my-lg-0{margin-top:0!important;margin-bottom:0!important}}
+.parallax-hero{position:relative;width:auto;height:auto;aspect-ratio:2576/1438;min-height:calc(100vh - 86px);overflow:hidden;background-color:#fff}
+.parallax-layer{position:absolute;top:0;left:0;width:100%;max-width:100%;height:118%;display:flex;justify-content:center;align-items:center;will-change:transform;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 68%,rgba(0,0,0,.6) 82%,transparent 96%);mask-image:linear-gradient(to bottom,#000 68%,rgba(0,0,0,.6) 82%,transparent 96%)}
+.parallax-layer picture{display:block;width:100%;height:100%}
+.parallax-layer img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.layer-1{z-index:1}
+.brand-container{position:absolute;top:40%;left:50%;transform:translate(-50%,-20%);text-align:center;z-index:3;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 0 18px rgba(255,255,255,.9)}
+.brand-display{display:inline-block;font-family:'Poppins',sans-serif;font-size:clamp(3rem,8vw,6rem);font-weight:900;color:#000;letter-spacing:-2px;line-height:1.3;margin:0;padding:0}
+.brand-display .red{color:#e60012}
+.hero-tagline{font-size:1.275rem;font-weight:500}
+@media (max-width:980px){.brand-container{top:50%;transform:translate(-50%,-50%);padding:0 16px}.parallax-hero{aspect-ratio:1438/2576;min-height:calc(100vh - 75px);min-height:calc(100svh - 75px)}.parallax-layer{-webkit-mask-image:linear-gradient(to bottom,#000 62%,rgba(0,0,0,.55) 78%,transparent 93%);mask-image:linear-gradient(to bottom,#000 62%,rgba(0,0,0,.55) 78%,transparent 93%)}}
+@media (max-width:640px){.brand-container h1{font-size:1.5rem;line-height:1.2}.brand-container h2{font-size:.95rem;line-height:1.3}}
+    </style>
+    <?php endif; ?>
+
     <?php if ($loadSummernote): ?>
     <link rel="stylesheet" href="<?= $base ?>/assets/css/summernote-bs5.min.css?v=1.0.2" nonce="<?= $nonce ?>">
     <?php endif; ?>
     <?php if ($isDashboardLayout): ?>
     <link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap.min.css?v=1.0.2">
+    <link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.5">
     <?php else: ?>
-    <link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap.public.min.css?v=1.0.0">
+    <link rel="preload" href="<?= $base ?>/assets/css/bootstrap.public.min.css?v=1.0.0" as="style" data-async-style>
+    <noscript><link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap.public.min.css?v=1.0.0"></noscript>
+    <link rel="preload" href="<?= $base ?>/assets/css/frontend.css?v=1.0.5" as="style" data-async-style>
+    <noscript><link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.5"></noscript>
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.4">
     
     <!-- CSP Nonce for inline scripts/styles -->
     <meta name="csp-nonce" content="<?= $nonce ?>">

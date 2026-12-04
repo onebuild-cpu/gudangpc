@@ -17,7 +17,7 @@
                 <div class="col-md-3">
                     <a href="<?= $base ?>/brand/<?= htmlspecialchars((string) $brand['slug']) ?>" class="category-card h-100 text-decoration-none text-dark d-flex flex-column align-items-center justify-content-center p-4 border rounded">
                         <?php if ($brandLogo !== ''): ?>
-                            <img src="<?= $base . htmlspecialchars((string) $brandLogo) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?> logo" class="mb-3 brand-logo">
+                            <img src="<?= $base . htmlspecialchars((string) $brandLogo) ?>" alt="<?= htmlspecialchars((string) $brand['name']) ?> logo" class="mb-3 brand-logo" loading="lazy" decoding="async">
                         <?php else: ?>
                             <div class="mb-3 text-primary moved-icon-lg"><i class="bi bi-award"></i></div>
                         <?php endif; ?>
