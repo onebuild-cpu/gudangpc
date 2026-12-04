@@ -3,9 +3,6 @@ body {
     background-color: #ffffff;
     color: #212529;
 }
-.container {
-    max-width: 1280px; /* Wider container for desktop */
-}
 
 @font-face {
     font-family: 'Figtree';
@@ -33,7 +30,8 @@ body {
 
 @font-face {
     font-family: 'Poppins';
-    src: url('../fonts/Poppins-Black.ttf') format('truetype');
+    src: url('../fonts/Poppins-Black.woff2') format('woff2'),
+         url('../fonts/Poppins-Black.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -41,8 +39,18 @@ body {
 
 @font-face {
     font-family: 'Poppins';
-    src: url('../fonts/Poppins-Black.ttf') format('truetype');
+    src: url('../fonts/Poppins-Black.woff2') format('woff2'),
+         url('../fonts/Poppins-Black.ttf') format('truetype');
     font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'bootstrap-icons';
+    src: url('../fonts/bootstrap-icons.woff2') format('woff2'),
+         url('../fonts/bootstrap-icons.woff') format('woff');
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
@@ -114,15 +122,6 @@ html, body {
 .parallax-hero::after {
     display: none;
 }
-
-/*.parallax-hero::after {*/
-/*    content: '';*/
-/*    position: absolute; left: 0; right: 0; bottom: 0;*/
-/*    height: 25%;*/
-/*    background: linear-gradient(to bottom, rgba(244, 246, 249, 0), #f4f6f9);*/
-/*    pointer-events: none;*/
-/*    z-index: 5;*/
-/*}*/
 
 /* Z-Indexes */
 .layer-1 { z-index: 1; }

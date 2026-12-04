@@ -220,6 +220,14 @@ if ($seo !== null && isset($seo['custom_footer']) && $seo['custom_footer'] !== '
     $seoCustomFooterValue .= $injectNonceToScripts((string) $seo['custom_footer'], $nonce) . "\n";
 }
 $GLOBALS['seo_custom_footer_rendered'] = $seoCustomFooterValue;
+
+$isDashboardLayout = false;
+if (isset($GLOBALS['requestUri'])) {
+    $layoutRequestUri = (string) $GLOBALS['requestUri'];
+    if (strpos($layoutRequestUri, 'dashboard') === 0) {
+        $isDashboardLayout = true;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -277,12 +285,25 @@ $GLOBALS['seo_custom_footer_rendered'] = $seoCustomFooterValue;
 
     <link rel="icon" type="image/x-icon" href="<?= $base ?>/favicon.ico"> 
 
-    <link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap-icons.min.css?v=1.0.1">
-    <?php if ($loadSummernote): ?>
-    <link rel="stylesheet" href="<?= $base ?>/assets/css/summernote-bs5.min.css?v=1.0.1" nonce="<?= $nonce ?>">
+    <link rel="preload" href="<?= $base ?>/assets/fonts/Poppins-Black.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<?= $base ?>/assets/fonts/bootstrap-icons.woff2" as="font" type="font/woff2" crossorigin>
+
+    <?php if ($isDashboardLayout): ?>
+    <link rel="preload" href="<?= $base ?>/assets/css/bootstrap-icons.min.css?v=1.0.2" as="style" data-async-style>
+    <noscript><link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap-icons.min.css?v=1.0.2"></noscript>
+    <?php else: ?>
+    <link rel="preload" href="<?= $base ?>/assets/css/bootstrap-icons.public.min.css?v=1.0.0" as="style" data-async-style>
+    <noscript><link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap-icons.public.min.css?v=1.0.0"></noscript>
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap.min.css?v=1.0.1">
-    <link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.2">
+    <?php if ($loadSummernote): ?>
+    <link rel="stylesheet" href="<?= $base ?>/assets/css/summernote-bs5.min.css?v=1.0.2" nonce="<?= $nonce ?>">
+    <?php endif; ?>
+    <?php if ($isDashboardLayout): ?>
+    <link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap.min.css?v=1.0.2">
+    <?php else: ?>
+    <link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap.public.min.css?v=1.0.0">
+    <?php endif; ?>
+    <link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.3">
     
     <!-- CSP Nonce for inline scripts/styles -->
     <meta name="csp-nonce" content="<?= $nonce ?>">
