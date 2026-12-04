@@ -587,3 +587,12 @@ html, body {
 
 /* Article list card thumbnail */
 .article-card-thumb { height: 200px; object-fit: cover; }
+
+/* Public navbar sticky positioning */
+.site-navbar { position: sticky; top: 0; z-index: 1050; background-color: #fff; }
+
+/* Public navbar brand */
+.navbar .site-navbar-brand { font-family: 'Poppins'; font-size: 1.75rem; letter-spacing: -1px; font-weight: 400; }
+
+/* Homepage brand link */
+.brand-link { text-decoration: none; color: inherit; display: block; }

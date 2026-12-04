@@ -88,9 +88,9 @@ if ($isVisitor) {
     $profileHref = '/member/profile';
 }
 ?>
-<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top shadow-sm" style="position: sticky; top: 0; z-index: 1050; background-color: #fff;">
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top shadow-sm site-navbar">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="<?= $base ?>" style="font-family: 'Poppins'; font-size: 1.75rem; letter-spacing: -1px; font-weight: 400;">Gudang<span class="text-danger">PC</span></a>
+        <a class="navbar-brand fw-bold site-navbar-brand" href="<?= $base ?>">Gudang<span class="text-danger">PC</span></a>
 
         <div class="d-flex align-items-center">
             <?php if ($isLoggedIn && !$isVisitor): ?>

@@ -74,10 +74,12 @@
         </div>
     </footer>
 
-    <script src="<?= $base ?>/assets/js/frontend.js?v=1.0.2" defer></script>
-    <script src="<?= $base ?>/assets/js/jquery.min.js?v=1.0.2" defer nonce="<?= $nonce ?>"></script>
-    <script src="<?= $base ?>/assets/js/bootstrap.bundle.min.js?v=1.0.2" defer nonce="<?= $nonce ?>"></script>
     <?php if (!isset($loadSummernote)) { $loadSummernote = false; } ?>
+    <script src="<?= $base ?>/assets/js/frontend.js?v=1.0.2" defer></script>
+    <?php if ($loadSummernote): ?>
+    <script src="<?= $base ?>/assets/js/jquery.min.js?v=1.0.2" defer nonce="<?= $nonce ?>"></script>
+    <?php endif; ?>
+    <script src="<?= $base ?>/assets/js/bootstrap.bundle.min.js?v=1.0.2" defer nonce="<?= $nonce ?>"></script>
     <?php if ($loadSummernote): ?>
     <script src="<?= $base ?>/assets/js/summernote-bs5.min.js?v=1.0.2" defer nonce="<?= $nonce ?>"></script>
     <?php endif; ?>

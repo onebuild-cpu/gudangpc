@@ -424,12 +424,12 @@ img{vertical-align:middle}
     <?php endif; ?>
     <?php if ($isDashboardLayout): ?>
     <link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap.min.css?v=1.0.2">
-    <link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.5">
+    <link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.6">
     <?php else: ?>
     <link rel="preload" href="<?= $base ?>/assets/css/bootstrap.public.min.css?v=1.0.0" as="style" data-async-style>
     <noscript><link rel="stylesheet" href="<?= $base ?>/assets/css/bootstrap.public.min.css?v=1.0.0"></noscript>
-    <link rel="preload" href="<?= $base ?>/assets/css/frontend.css?v=1.0.5" as="style" data-async-style>
-    <noscript><link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.5"></noscript>
+    <link rel="preload" href="<?= $base ?>/assets/css/frontend.css?v=1.0.6" as="style" data-async-style>
+    <noscript><link rel="stylesheet" href="<?= $base ?>/assets/css/frontend.css?v=1.0.6"></noscript>
     <?php endif; ?>
     
     <!-- CSP Nonce for inline scripts/styles -->

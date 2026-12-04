@@ -128,13 +128,9 @@
                     if (isset($brand['logo'])) {
                         $brandLogoPath = (string) $brand['logo'];
                     }
-                    $statusBadge = 'bg-secondary';
-                    if (isset($brand['status']) && $brand['status'] === 'published') {
-                        $statusBadge = 'bg-success';
-                    }
                     ?>
                     <div class="col brand-grid-item">
-                        <a href="<?= $base ?>/brand/<?= htmlspecialchars((string) $brand['slug']) ?>" style="text-decoration: none; color: inherit; display: block;">
+                        <a href="<?= $base ?>/brand/<?= htmlspecialchars((string) $brand['slug']) ?>" class="brand-link">
                             <div class="brand-item h-100">
                                 <div class="brand-logo-wrapper">
                                     <?php if ($brandLogoPath !== ''): ?>
