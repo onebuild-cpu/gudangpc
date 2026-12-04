@@ -151,8 +151,13 @@ safe_header("Referrer-Policy: strict-origin-when-cross-origin");
 safe_header("X-Permitted-Cross-Domain-Policies: none");
 safe_header("Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()");
 
-// Keep opener relationship intact across all page navigations so Google Tag Assistant stays connected
-if ($isHttps) {
+// COOP only on HTTPS. Skipped while GTM / Tag Assistant preview is opening the site,
+// because same-origin COOP cuts the window link that Tag Assistant needs.
+$isGtmPreview = false;
+if (isset($_GET['gtm_debug'])) {
+    $isGtmPreview = true;
+}
+if ($isHttps && !$isGtmPreview) {
     safe_header("Cross-Origin-Opener-Policy: same-origin-allow-popups");
 }
 
@@ -168,14 +173,13 @@ $csp = "default-src 'self'; "
      . "object-src 'none'; "
      . "frame-ancestors 'self'; "
 
-// Script sources - Nonce-based + Google Tag Manager / Tag Assistant
+// Script sources - Nonce-based only
      . "script-src 'self' 'nonce-{$nonce}' "
      . "https://cdn.jsdelivr.net "
      . "https://www.googletagmanager.com "
      . "https://*.googletagmanager.com "
      . "https://googletagmanager.com "
      . "https://tagmanager.google.com "
-     . "https://tagassistant.google.com "
      . "https://www.google-analytics.com "
      . "https://*.google-analytics.com "
      . "https://analytics.google.com "
@@ -186,13 +190,11 @@ $csp = "default-src 'self'; "
      . "https://www.tiktok.com "
      . "https://s0.wp.com https://s1.wp.com https://s2.wp.com; "
 
-// Style sources - includes Google Fonts & Tag Assistant preview badge styles
+// Style sources
      . "style-src 'self' 'unsafe-inline' "
      . "https://cdn.jsdelivr.net "
-     . "https://fonts.googleapis.com "
      . "https://googletagmanager.com "
      . "https://tagmanager.google.com "
-     . "https://tagassistant.google.com "
      . "https://www.googletagmanager.com "
      . "https://sf16-website-login.neutral.ttwstatic.com; "
 
@@ -215,7 +217,6 @@ $csp = "default-src 'self'; "
      . "https://ipinfo.io "
      . "https://www.googletagmanager.com "
      . "https://*.googletagmanager.com "
-     . "https://tagassistant.google.com "
      . "https://www.google-analytics.com "
      . "https://*.google-analytics.com "
      . "https://analytics.google.com "
@@ -239,7 +240,6 @@ $csp = "default-src 'self'; "
      . "https://www.googletagmanager.com "
      . "https://googletagmanager.com "
      . "https://tagmanager.google.com "
-     . "https://tagassistant.google.com "
      . "https://www.google.com "
      . "https://www.youtube.com "
      . "https://youtube.com "
