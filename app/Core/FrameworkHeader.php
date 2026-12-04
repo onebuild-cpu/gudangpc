@@ -158,7 +158,7 @@ if (isset($_GET['gtm_debug'])) {
     $isGtmPreview = true;
 }
 if ($isHttps && !$isGtmPreview) {
-    safe_header("Cross-Origin-Opener-Policy: same-origin");
+    safe_header("Cross-Origin-Opener-Policy: same-origin-allow-popups");
 }
 
 // HSTS only on HTTPS
